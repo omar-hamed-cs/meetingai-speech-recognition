@@ -1,6 +1,7 @@
 """MeetingAI: Intelligent Meeting Assistant backend package."""
 
 from meetingai.config import AMISplitConfig, MeetingAIConfig, load_config
+from meetingai.pipeline import MeetingAIPipeline, process_meeting
 from meetingai.schemas import (
     AudioFeatures,
     InvalidAudioError,
@@ -18,6 +19,7 @@ __all__ = [
     "AudioFeatures",
     "InvalidAudioError",
     "MeetingAIConfig",
+    "MeetingAIPipeline",
     "PipelineRequest",
     "PipelineResult",
     "SpeakerTurn",
@@ -26,4 +28,5 @@ __all__ = [
     "VADConfig",
     "format_timestamp",
     "load_config",
+    "process_meeting",
 ]
