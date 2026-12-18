@@ -1,0 +1,118 @@
+# MeetingAI Default Configuration
+# Matches the ANU Speech Recognition Final Project specification.
+
+paths:
+  audio_dir: "data/audio"
+  annotations_dir: "data/annotations"
+  manifests_dir: "data/manifests"
+  checkpoints_dir: "checkpoints"
+  results_dir: "results"
+
+ami:
+  audio_base_url: "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/"
+  annotations_url: "https://groups.inf.ed.ac.uk/ami/AMICorpusAnnotations/ami_public_manual_1.6.2.zip"
+  annotations_download_page: "https://groups.inf.ed.ac.uk/ami/download/"
+  parts: ["a", "b", "c", "d"]
+  speakers: ["A", "B", "C", "D"]
+  # Official Edinburgh scenario-only split (60 meetings: 44 train / 8 val / 8 test)
+  splits:
+    train_sessions:
+      - "ES2002"
+      - "ES2005"
+      - "ES2006"
+      - "ES2007"
+      - "ES2008"
+      - "ES2009"
+      - "ES2010"
+      - "ES2012"
+      - "ES2013"
+      - "ES2015"
+      - "ES2016"
+    val_sessions:
+      - "ES2003"
+      - "ES2011"
+    test_sessions:
+      - "ES2004"
+      - "ES2014"
+
+dataset_prep:
+  min_duration_sec: 0.3
+  max_duration_sec: 30.0
+  overlap_tolerance_sec: 0.0
+  pack_same_speaker: false
+  pack_max_gap_sec: 0.5
+  pack_max_duration_sec: 20.0
+  download_workers: 4
+
+audio:
+  target_sr: 16000
+  mono: true
+  normalize: true
+  n_fft: 512
+  hop_length: 160
+  n_mels: 80
+  n_mfcc: 13
+  waveform_preview_points: 4000
+
+vad:
+  frame_length_ms: 25.0
+  hop_length_ms: 10.0
+  threshold_mode: "adaptive"   # "adaptive" or "fixed"
+  energy_threshold: 0.015      # used when threshold_mode == "fixed"
+  adaptive_percentile: 15.0
+  adaptive_multiplier: 2.5
+  adaptive_min_floor: 0.005
+  hangover_sec: 0.15
+  min_speech_sec: 0.25
+  merge_gap_sec: 0.5
+  max_chunk_sec: 30.0
+  split_search_start_sec: 22.0
+  forced_split_overlap_sec: 0.4
+
+asr:
+  baseline_model_id: "openai/whisper-small.en"
+  multilingual_model_id: "openai/whisper-small"
+  finetuned_checkpoint: null
+  beam_size: 1
+  max_new_tokens: 224
+  dedup_max_ngram: 8
+  multilingual_min_confidence: 0.5
+  multilingual_short_chunk_sec: 1.0
+
+finetune:
+  bf16: true
+  save_dtype: "bf16"
+  use_lora: false
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  learning_rate: 1.0e-5
+  num_train_epochs: 3
+  per_device_train_batch_size: 16
+  per_device_eval_batch_size: 16
+  gradient_accumulation_steps: 2
+  warmup_ratio: 0.1
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  eval_steps: 200
+  save_steps: 200
+  save_total_limit: 2
+  apply_spec_augment: true
+  seed: 42
+
+diarization:
+  model_id: "speechbrain/spkrec-ecapa-voxceleb"
+  window_sec: 1.5
+  hop_sec: 0.5
+  min_window_sec: 0.4
+  mean_center: true
+  l2_normalize: true
+  kmeans_n_init: 20
+  kmeans_random_state: 42
+  smooth_window_frames: 3
+  min_turn_sec: 0.5
+  merge_gap_sec: 0.3
+
+evaluation:
+  test_num_speakers: 4
+  diarization_frame_step_sec: 0.1

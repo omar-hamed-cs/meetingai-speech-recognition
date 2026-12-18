@@ -221,3 +221,45 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ==============================================================================
+# MeetingAI: Strict ignores for datasets, audio, checkpoints & local artifacts
+# ==============================================================================
+# OS & local virtual environments
+.DS_Store
+.venv/
+venv/
+__pycache__/
+
+# Large datasets, annotations, and model checkpoints (stored on Google Drive)
+data/
+audio/
+annotations/
+checkpoints/
+pretrained_models/
+local_data/
+tmp_checkpoints/
+wandb/
+
+# Media, weights, archives, and binary data formats
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.m4a
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.onnx
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.parquet
+*.arrow
+
+# Keep project specification PDF local/untracked to keep repo lightweight
+Final_Project_Speech_Recognition_ANU.pdf
+
