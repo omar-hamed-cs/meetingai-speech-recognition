@@ -411,7 +411,7 @@ def test_colab_a100_notebook_is_valid_nbformat_json() -> None:
     assert isinstance(nb["cells"], list) and len(nb["cells"]) >= 6
 
     code_cells = [c for c in nb["cells"] if c.get("cell_type") == "code"]
-    assert len(code_cells) == 6
+    assert len(code_cells) == 8
 
     all_code = "\n".join("".join(c["source"]) for c in code_cells)
     for expected_token in (
