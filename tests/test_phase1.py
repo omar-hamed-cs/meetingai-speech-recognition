@@ -8,11 +8,16 @@ import zipfile
 
 import numpy as np
 import pytest
+import requests
 
-from meetingai.config import AMISplitConfig, DatasetPrepConfig, load_config
+import meetingai.dataset as dataset_mod
+from meetingai.config import AMIConfig, AMISplitConfig, DatasetPrepConfig, load_config
 from meetingai.dataset import (
     AMISegment,
+    _DownloadThrottler,
+    _download_file_resumable,
     build_meeting_reference_text,
+    download_ami_audio,
     extract_ami_annotations_zip,
     filter_non_overlapping_segments,
     pack_same_speaker_segments,
@@ -428,3 +433,183 @@ def test_pipeline_result_search_and_exports(tmp_path: Path) -> None:
     assert parsed["features_summary"]["mfcc_shape"] == [13, 50]
     assert "waveform_preview" not in parsed
     assert len(parsed["transcript"]) == 2
+
+
+# ---------------------------------------------------------------------------
+# 4. Offline AMI downloader resilience (503 Retry-After, resume & recovery)
+# ---------------------------------------------------------------------------
+
+
+class _FakeHTTPResponse:
+    def __init__(
+        self,
+        status_code: int,
+        payload: bytes = b"",
+        headers: dict[str, str] | None = None,
+    ) -> None:
+        self.status_code = status_code
+        self._payload = payload
+        self.headers = dict(headers or {})
+
+    def __enter__(self) -> "_FakeHTTPResponse":
+        return self
+
+    def __exit__(self, exc_type, exc, tb) -> None:
+        return None
+
+    def raise_for_status(self) -> None:
+        if self.status_code >= 400:
+            raise requests.HTTPError(
+                f"{self.status_code} Server Error", response=self  # type: ignore[arg-type]
+            )
+
+    def iter_content(self, chunk_size: int = 1024):
+        for i in range(0, len(self._payload), chunk_size):
+            yield self._payload[i : i + chunk_size]
+
+
+def _make_valid_wav_bytes(payload_len: int = 64) -> bytes:
+    return b"RIFF" + b"\x00\x00\x00\x00" + b"WAVE" + (b"\x01" * (40 + payload_len))
+
+
+def test_download_resumable_retries_503_with_retry_after_and_resumes_partial(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    full_bytes = _make_valid_wav_bytes(60)  # 112 bytes total
+    sleeps: list[float] = []
+    seen_ranges: list[str | None] = []
+    monkeypatch.setattr(dataset_mod.time, "sleep", lambda s: sleeps.append(float(s)))
+
+    attempts = {"n": 0}
+
+    class _FakeSession:
+        def get(self, url: str, headers: dict[str, str], stream: bool, timeout: int):
+            attempts["n"] += 1
+            seen_ranges.append(headers.get("Range"))
+            if attempts["n"] == 1:
+                return _FakeHTTPResponse(503, headers={"Retry-After": "7"})
+            if attempts["n"] == 2:
+                # Truncated mid-stream: Content-Length is full size, only 60 bytes yielded
+                return _FakeHTTPResponse(
+                    200,
+                    payload=full_bytes[:60],
+                    headers={"Content-Length": str(len(full_bytes))},
+                )
+            # Resumed range request yields remaining bytes
+            return _FakeHTTPResponse(
+                206,
+                payload=full_bytes[60:],
+                headers={"Content-Length": str(len(full_bytes) - 60)},
+            )
+
+        def close(self) -> None:
+            return None
+
+    dest = tmp_path / "ES2002b.Mix-Headset.wav"
+    throttler = _DownloadThrottler(min_interval_sec=0.0)
+    out = _download_file_resumable(
+        "https://example.invalid/ES2002b.Mix-Headset.wav",
+        dest,
+        max_retries=5,
+        base_backoff_sec=1.0,
+        session=_FakeSession(),  # type: ignore[arg-type]
+        throttler=throttler,
+    )
+    assert out == dest
+    assert dest.read_bytes() == full_bytes
+    assert attempts["n"] == 3
+    assert seen_ranges == [None, None, "bytes=60-"]
+    assert sleeps[0] >= 7.0  # Honored Retry-After header
+
+    # Permanent 404 must fail immediately on first attempt (no retry storm)
+    attempts_404 = {"n": 0}
+
+    class _Session404:
+        def get(self, url: str, headers: dict[str, str], stream: bool, timeout: int):
+            attempts_404["n"] += 1
+            return _FakeHTTPResponse(404)
+
+        def close(self) -> None:
+            return None
+
+    with pytest.raises(RuntimeError, match="HTTP 404"):
+        _download_file_resumable(
+            "https://example.invalid/missing.wav",
+            tmp_path / "missing.wav",
+            max_retries=5,
+            session=_Session404(),  # type: ignore[arg-type]
+        )
+    assert attempts_404["n"] == 1
+
+
+def test_download_ami_audio_sequential_recovery_pass_and_failure_reporting(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    wav_bytes = _make_valid_wav_bytes(64)
+    monkeypatch.setattr(dataset_mod.time, "sleep", lambda _s: None)
+
+    # ES2002b returns 503 for its entire first pass (2 retries), then succeeds in recovery pass
+    call_counts: dict[str, int] = {}
+
+    def _fake_session_get(self, url: str, headers: dict[str, str], stream: bool, timeout: int):
+        fname = url.rsplit("/", 1)[-1]
+        call_counts[fname] = call_counts.get(fname, 0) + 1
+        if fname == "ES2002b.Mix-Headset.wav" and call_counts[fname] <= 2:
+            return _FakeHTTPResponse(503)
+        return _FakeHTTPResponse(
+            200,
+            payload=wav_bytes,
+            headers={"Content-Length": str(len(wav_bytes))},
+        )
+
+    monkeypatch.setattr(requests.Session, "get", _fake_session_get)
+    ami_cfg = AMIConfig(
+        splits=AMISplitConfig(
+            train_sessions=("ES2002",),
+            val_sessions=("ES2003",),
+            test_sessions=("ES2004",),
+            parts=("a",),
+            enforce_official_counts=False,
+        )
+    )
+
+    statuses = download_ami_audio(
+        audio_dir=tmp_path / "ok_case",
+        ami_config=ami_cfg,
+        meetings=["ES2002a", "ES2002b", "ES2002c"],
+        max_workers=2,
+        max_retries=2,
+        request_interval_sec=0.0,
+        recovery_cooldown_sec=0.0,
+    )
+    assert statuses == {
+        "ES2002a": "downloaded",
+        "ES2002b": "downloaded",
+        "ES2002c": "downloaded",
+    }
+    assert call_counts["ES2002b.Mix-Headset.wav"] == 3
+
+    # Persistent 503 even in recovery pass must raise RuntimeError naming failed meeting(s)
+    def _always_503_for_b(self, url: str, headers: dict[str, str], stream: bool, timeout: int):
+        if url.endswith("ES2002b.Mix-Headset.wav"):
+            return _FakeHTTPResponse(503)
+        return _FakeHTTPResponse(
+            200,
+            payload=wav_bytes,
+            headers={"Content-Length": str(len(wav_bytes))},
+        )
+
+    monkeypatch.setattr(requests.Session, "get", _always_503_for_b)
+    fail_dir = tmp_path / "fail_case"
+    with pytest.raises(RuntimeError, match="ES2002b"):
+        download_ami_audio(
+            audio_dir=fail_dir,
+            ami_config=ami_cfg,
+            meetings=["ES2002a", "ES2002b"],
+            max_workers=2,
+            max_retries=2,
+            request_interval_sec=0.0,
+            recovery_cooldown_sec=0.0,
+        )
+    # Healthy meeting still succeeded and was persisted for idempotent resume
+    assert (fail_dir / "ES2002a.Mix-Headset.wav").is_file()

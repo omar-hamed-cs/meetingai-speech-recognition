@@ -165,7 +165,7 @@ class DatasetPrepConfig:
     pack_same_speaker: bool = False
     pack_max_gap_sec: float = 0.5
     pack_max_duration_sec: float = 20.0
-    download_workers: int = 4
+    download_workers: int = 2
 
     def __post_init__(self) -> None:
         if self.min_duration_sec < 0.0 or self.max_duration_sec <= self.min_duration_sec:

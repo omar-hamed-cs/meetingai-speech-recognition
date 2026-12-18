@@ -13,11 +13,15 @@ from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import csv
 from dataclasses import asdict, dataclass
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 import html
 import json
 import logging
 from pathlib import Path
+import random
 import re
+import threading
 import time
 from typing import Any, Iterable, Sequence
 import xml.etree.ElementTree as ET
@@ -588,6 +592,82 @@ def pack_same_speaker_segments(
 # Idempotent, resumable AMI downloader
 # ---------------------------------------------------------------------------
 
+_RETRYABLE_STATUS_CODES = frozenset({408, 429, 500, 502, 503, 504})
+_THROTTLE_STATUS_CODES = frozenset({429, 503})
+_DEFAULT_DOWNLOAD_HEADERS = {"User-Agent": "MeetingAI-AMI-Downloader/1.0"}
+_CONTENT_RANGE_TOTAL_RE = re.compile(r"/(\d+)\s*$")
+
+
+class _DownloadThrottler:
+    """Coordinate polite request spacing and shared 429/503 cooldown across threads."""
+
+    def __init__(self, min_interval_sec: float = 0.5) -> None:
+        self._min_interval_sec = max(0.0, float(min_interval_sec))
+        self._lock = threading.Lock()
+        self._next_allowed_at = 0.0
+
+    def wait_turn(self) -> None:
+        with self._lock:
+            now = time.monotonic()
+            wait_for = max(0.0, self._next_allowed_at - now)
+            start_at = max(now, self._next_allowed_at)
+            self._next_allowed_at = start_at + self._min_interval_sec
+        if wait_for > 0.0:
+            time.sleep(wait_for)
+
+    def backoff_until(self, delay_sec: float) -> None:
+        if delay_sec <= 0.0:
+            return
+        with self._lock:
+            target = time.monotonic() + float(delay_sec)
+            if target > self._next_allowed_at:
+                self._next_allowed_at = target
+
+
+def _parse_retry_after(value: str | None) -> float | None:
+    """Parse HTTP `Retry-After` header (seconds or HTTP-date) into delay seconds."""
+    if not value:
+        return None
+    stripped = value.strip()
+    if not stripped:
+        return None
+    try:
+        return max(0.0, float(stripped))
+    except ValueError:
+        pass
+    try:
+        dt = parsedate_to_datetime(stripped)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return max(0.0, (dt - datetime.now(timezone.utc)).total_seconds())
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+
+def _compute_retry_delay(
+    attempt: int,
+    status_code: int | None,
+    retry_after: float | None,
+    base_backoff_sec: float,
+    max_backoff_sec: float,
+) -> float:
+    """Compute jittered exponential backoff, respecting `Retry-After` and 429/503 throttling."""
+    if base_backoff_sec <= 0.0:
+        delay = 0.0
+    else:
+        base = (
+            max(base_backoff_sec * 2.0, 4.0)
+            if status_code in _THROTTLE_STATUS_CODES
+            else base_backoff_sec
+        )
+        jitter_cap = 2.0 if status_code in _THROTTLE_STATUS_CODES else 1.0
+        delay = min(max_backoff_sec, base * (2 ** (attempt - 1))) + random.uniform(
+            0.0, jitter_cap
+        )
+    if retry_after is not None:
+        delay = max(delay, min(max(max_backoff_sec, 120.0), retry_after))
+    return delay
+
 
 def is_valid_wav_file(path: str | Path) -> bool:
     """Quickly validate a WAV file exists, is non-empty, and has a RIFF/WAVE header."""
@@ -606,93 +686,234 @@ def _download_file_resumable(
     url: str,
     dest_path: Path,
     timeout_sec: int = 60,
-    max_retries: int = 4,
+    max_retries: int = 8,
     chunk_bytes: int = 1024 * 1024,
+    base_backoff_sec: float = 2.0,
+    max_backoff_sec: float = 60.0,
+    session: requests.Session | None = None,
+    throttler: _DownloadThrottler | None = None,
 ) -> Path:
-    """Download `url` to `dest_path` using `.part` staging, HTTP Range resume, and retries."""
+    """Download `url` to `dest_path` using `.part` staging, Range resume, and throttle-aware retries."""
     dest_path.parent.mkdir(parents=True, exist_ok=True)
     part_path = dest_path.with_suffix(dest_path.suffix + ".part")
 
+    owns_session = session is None
+    active_session = requests.Session() if owns_session else session
+
     last_error: Exception | None = None
-    for attempt in range(1, max_retries + 1):
-        try:
-            existing_bytes = part_path.stat().st_size if part_path.exists() else 0
-            headers = {"Range": f"bytes={existing_bytes}-"} if existing_bytes > 0 else {}
+    try:
+        for attempt in range(1, max_retries + 1):
+            try:
+                if throttler is not None:
+                    throttler.wait_turn()
 
-            with requests.get(
-                url, headers=headers, stream=True, timeout=timeout_sec
-            ) as resp:
-                if resp.status_code == 416 and existing_bytes > 0:
-                    # Existing .part already reached full remote size
-                    part_path.replace(dest_path)
-                    return dest_path
+                existing_bytes = part_path.stat().st_size if part_path.exists() else 0
+                headers = dict(_DEFAULT_DOWNLOAD_HEADERS)
+                if existing_bytes > 0:
+                    headers["Range"] = f"bytes={existing_bytes}-"
 
-                resp.raise_for_status()
+                with active_session.get(
+                    url, headers=headers, stream=True, timeout=timeout_sec
+                ) as resp:
+                    if resp.status_code == 416 and existing_bytes > 0:
+                        cr_match = _CONTENT_RANGE_TOTAL_RE.search(
+                            resp.headers.get("Content-Range", "")
+                        )
+                        if cr_match and int(cr_match.group(1)) == existing_bytes:
+                            part_path.replace(dest_path)
+                            return dest_path
+                        part_path.unlink(missing_ok=True)
+                        raise OSError(
+                            f"HTTP 416 for {url} with partial size {existing_bytes}; resetting .part file"
+                        )
 
-                if resp.status_code == 206 and existing_bytes > 0:
-                    mode = "ab"
-                else:
-                    mode = "wb"
-                    existing_bytes = 0
+                    resp.raise_for_status()
 
-                with part_path.open(mode) as fh:
-                    for chunk in resp.iter_content(chunk_size=chunk_bytes):
-                        if chunk:
-                            fh.write(chunk)
+                    if resp.status_code == 206 and existing_bytes > 0:
+                        mode = "ab"
+                    else:
+                        mode = "wb"
+                        existing_bytes = 0
 
-            part_path.replace(dest_path)
-            return dest_path
-        except (requests.RequestException, OSError) as exc:
-            last_error = exc
-            if attempt < max_retries:
-                backoff = min(30, 2 ** attempt)
-                logger.warning(
-                    "Download attempt %d/%d failed for %s (%s). Retrying in %ds...",
-                    attempt,
-                    max_retries,
-                    url,
-                    exc,
-                    backoff,
-                )
-                time.sleep(backoff)
+                    bytes_written = 0
+                    with part_path.open(mode) as fh:
+                        for chunk in resp.iter_content(chunk_size=chunk_bytes):
+                            if chunk:
+                                fh.write(chunk)
+                                bytes_written += len(chunk)
 
-    raise RuntimeError(f"Failed to download {url} after {max_retries} attempts") from last_error
+                    content_length_hdr = resp.headers.get("Content-Length")
+                    if content_length_hdr and not resp.headers.get("Content-Encoding"):
+                        try:
+                            expected_len = int(content_length_hdr)
+                        except ValueError:
+                            expected_len = None
+                        if expected_len is not None and bytes_written < expected_len:
+                            raise OSError(
+                                f"Incomplete download for {url}: received {bytes_written}/{expected_len} bytes"
+                            )
+
+                part_path.replace(dest_path)
+                return dest_path
+            except (requests.RequestException, OSError) as exc:
+                last_error = exc
+                status_code: int | None = None
+                retry_after: float | None = None
+                if isinstance(exc, requests.HTTPError) and exc.response is not None:
+                    status_code = int(exc.response.status_code)
+                    retry_after = _parse_retry_after(
+                        exc.response.headers.get("Retry-After")
+                    )
+                    if status_code not in _RETRYABLE_STATUS_CODES:
+                        raise RuntimeError(
+                            f"Failed to download {url} (HTTP {status_code})"
+                        ) from exc
+
+                if attempt < max_retries:
+                    backoff = _compute_retry_delay(
+                        attempt=attempt,
+                        status_code=status_code,
+                        retry_after=retry_after,
+                        base_backoff_sec=base_backoff_sec,
+                        max_backoff_sec=max_backoff_sec,
+                    )
+                    if throttler is not None and status_code in _THROTTLE_STATUS_CODES:
+                        throttler.backoff_until(backoff)
+                    logger.warning(
+                        "Download attempt %d/%d failed for %s (%s). Retrying in %.1fs...",
+                        attempt,
+                        max_retries,
+                        url,
+                        exc,
+                        backoff,
+                    )
+                    if backoff > 0.0:
+                        time.sleep(backoff)
+    finally:
+        if owns_session:
+            active_session.close()
+
+    raise RuntimeError(
+        f"Failed to download {url} after {max_retries} attempts"
+    ) from last_error
 
 
 def download_ami_audio(
     audio_dir: str | Path,
     ami_config: AMIConfig,
     meetings: Sequence[str] | None = None,
-    max_workers: int = 4,
+    max_workers: int = 2,
     force: bool = False,
+    max_retries: int = 8,
+    request_interval_sec: float = 0.5,
+    recovery_cooldown_sec: float = 15.0,
 ) -> dict[str, str]:
-    """Download AMI `.Mix-Headset.wav` files idempotently and concurrently."""
+    """Download AMI `.Mix-Headset.wav` files idempotently with throttle-aware retries."""
     dest_dir = Path(audio_dir)
     dest_dir.mkdir(parents=True, exist_ok=True)
 
-    target_meetings = list(meetings) if meetings is not None else list(ami_config.splits.all_meetings)
+    target_meetings = (
+        list(meetings) if meetings is not None else list(ami_config.splits.all_meetings)
+    )
     base_url = ami_config.audio_base_url.rstrip("/") + "/"
     statuses: dict[str, str] = {}
+    failed: dict[str, Exception] = {}
 
-    def _fetch_one(meeting_id: str) -> tuple[str, str]:
+    throttler = _DownloadThrottler(min_interval_sec=request_interval_sec)
+    thread_local = threading.local()
+    created_sessions: list[requests.Session] = []
+    sessions_lock = threading.Lock()
+
+    def _get_thread_session() -> requests.Session:
+        sess = getattr(thread_local, "session", None)
+        if sess is None:
+            sess = requests.Session()
+            thread_local.session = sess
+            with sessions_lock:
+                created_sessions.append(sess)
+        return sess
+
+    def _fetch_one(
+        meeting_id: str,
+        active_throttler: _DownloadThrottler,
+        session: requests.Session | None = None,
+    ) -> tuple[str, str]:
         filename = f"{meeting_id}.Mix-Headset.wav"
         dest = dest_dir / filename
         if not force and is_valid_wav_file(dest):
             return meeting_id, "skipped"
 
         url = f"{base_url}{filename}"
-        _download_file_resumable(url, dest)
+        active_session = session if session is not None else _get_thread_session()
+        _download_file_resumable(
+            url,
+            dest,
+            max_retries=max_retries,
+            session=active_session,
+            throttler=active_throttler,
+        )
         if not is_valid_wav_file(dest):
             dest.unlink(missing_ok=True)
             raise RuntimeError(f"Downloaded file failed WAV header verification: {dest}")
         return meeting_id, "downloaded"
 
-    with ThreadPoolExecutor(max_workers=max(1, max_workers)) as pool:
-        future_map = {pool.submit(_fetch_one, mid): mid for mid in target_meetings}
-        for future in as_completed(future_map):
-            mid, status = future.result()
-            statuses[mid] = status
-            logger.info("AMI audio %s: %s", mid, status)
+    try:
+        with ThreadPoolExecutor(max_workers=max(1, max_workers)) as pool:
+            future_map = {
+                pool.submit(_fetch_one, mid, throttler): mid
+                for mid in target_meetings
+            }
+            for future in as_completed(future_map):
+                mid = future_map[future]
+                try:
+                    _, status = future.result()
+                    statuses[mid] = status
+                    logger.info("AMI audio %s: %s", mid, status)
+                except Exception as exc:  # noqa: BLE001
+                    failed[mid] = exc
+                    logger.warning(
+                        "Initial download pass failed for %s (%s); queuing for sequential recovery.",
+                        mid,
+                        exc,
+                    )
+    finally:
+        for sess in created_sessions:
+            sess.close()
+
+    # Sequential cooldown recovery pass for any files throttled during concurrent fetching
+    if failed:
+        logger.warning(
+            "%d/%d AMI audio downloads failed in initial pass (%s); waiting %.0fs before sequential recovery pass...",
+            len(failed),
+            len(target_meetings),
+            ", ".join(sorted(failed)),
+            recovery_cooldown_sec,
+        )
+        if recovery_cooldown_sec > 0.0:
+            time.sleep(recovery_cooldown_sec)
+
+        still_failed: dict[str, Exception] = {}
+        recovery_throttler = _DownloadThrottler(
+            min_interval_sec=max(request_interval_sec, 1.0)
+            if request_interval_sec > 0.0
+            else 0.0
+        )
+        with requests.Session() as recovery_session:
+            for mid in sorted(failed):
+                try:
+                    _, status = _fetch_one(mid, recovery_throttler, recovery_session)
+                    statuses[mid] = status
+                    logger.info("AMI audio %s (recovery pass): %s", mid, status)
+                except Exception as exc:  # noqa: BLE001
+                    still_failed[mid] = exc
+                    logger.error("Recovery download failed for %s: %s", mid, exc)
+
+        if still_failed:
+            missing_list = ", ".join(sorted(still_failed))
+            raise RuntimeError(
+                f"Failed to download {len(still_failed)}/{len(target_meetings)} AMI audio files "
+                f"after recovery pass: [{missing_list}]"
+            ) from next(iter(still_failed.values()))
 
     return statuses
 
@@ -762,6 +983,11 @@ def download_ami_annotations(
         if force or not zip_file.is_file() or not zipfile.is_zipfile(zip_file):
             logger.info("Downloading AMI manual annotations from %s", ami_config.annotations_url)
             _download_file_resumable(ami_config.annotations_url, zip_file)
+            if not zipfile.is_zipfile(zip_file):
+                zip_file.unlink(missing_ok=True)
+                raise RuntimeError(
+                    f"Downloaded AMI annotations archive failed ZIP verification: {zip_file}"
+                )
 
     counts = extract_ami_annotations_zip(zip_file, dest_root)
     return {

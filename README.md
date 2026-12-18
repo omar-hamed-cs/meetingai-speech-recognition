@@ -119,7 +119,7 @@ python scripts/prepare_ami.py \
   --audio-dir /content/drive/MyDrive/MeetingAI_Workspace/raw/audio \
   --annotations-dir /content/drive/MyDrive/MeetingAI_Workspace/raw/annotations \
   --manifests-dir /content/drive/MyDrive/MeetingAI_Workspace/manifests \
-  --download --workers 4
+  --download --workers 2
 
 # 2. Fine-tune openai/whisper-small.en in bf16 (add --use-lora for LoRA)
 python scripts/train_whisper.py \
