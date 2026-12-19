@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CLI for fine-tuning `openai/whisper-small.en` on AMI Edinburgh meetings (Colab A100)."""
+"""CLI for fine-tuning `openai/whisper-small.en` on AMI Edinburgh scenario meetings."""
 
 from __future__ import annotations
 
@@ -46,7 +46,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--audio-dir",
         type=Path,
         default=None,
-        help="Local NVMe directory containing `.Mix-Headset.wav` files (overrides manifest audio_path).",
+        help="Local directory containing `.Mix-Headset.wav` files (overrides manifest audio_path).",
     )
     parser.add_argument(
         "--output-dir",

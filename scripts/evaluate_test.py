@@ -13,7 +13,7 @@ if str(_SRC_DIR) not in sys.path:
     sys.path.insert(0, str(_SRC_DIR))
 
 from meetingai.config import load_config
-from meetingai.evaluation import evaluate_test_suite
+from meetingai.evaluation import evaluate_test_suite, load_vad_config_json
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -47,6 +47,12 @@ def build_parser() -> argparse.ArgumentParser:
         type=str,
         default=None,
         help="Path to fine-tuned `best_model/` directory or HF Hub repo ID.",
+    )
+    parser.add_argument(
+        "--vad-config",
+        type=Path,
+        default=None,
+        help="Optional JSON file (e.g., `best_vad_config.json` from `scripts/tune_vad.py`) overriding `config.vad`.",
     )
     parser.add_argument(
         "--results-dir",
@@ -101,6 +107,12 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     cfg = load_config(args.config)
+    if args.vad_config is not None:
+        cfg.vad = load_vad_config_json(args.vad_config)
+        logging.getLogger(__name__).info(
+            "Loaded VADConfig override from %s: %s", args.vad_config, cfg.vad
+        )
+
     summary = evaluate_test_suite(
         audio_dir=args.audio_dir,
         annotations_dir=args.annotations_dir,

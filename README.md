@@ -62,18 +62,19 @@ meetingai-speech-recognition/
 │   ├── alignment.py                 # Timestamp-overlap alignment & chronological ordering
 │   ├── pipeline.py                  # Reusable MeetingAIPipeline entry point for GUI integration
 │   ├── finetune.py                  # bf16 full fine-tuning (+ optional LoRA) on AMI
-│   └── evaluation.py                # Held-out test WER (per-meeting & corpus) + Hungarian diarization
+│   └── evaluation.py                # Validation VAD tuning, held-out test WER & Hungarian diarization
 ├── scripts/
 │   ├── prepare_ami.py               # Resumable AMI downloader & manifest generator CLI
 │   ├── train_whisper.py             # Whisper fine-tuning CLI (bf16 full FT / optional LoRA)
+│   ├── tune_vad.py                  # Validation-only energy VAD sensitivity tuning CLI
 │   ├── evaluate_test.py             # Held-out 8-meeting ASR & diarization evaluation CLI
 │   └── run_inference.py             # Single-file meeting transcription & diarization CLI
 ├── notebooks/
-│   └── run_on_colab_a100.ipynb      # End-to-end Google Colab A100 training & evaluation runner
+│   └── meetingai_pipeline.ipynb     # End-to-end MeetingAI training, evaluation & demo notebook
 ├── tests/
-│   ├── test_phase1.py               # Split integrity, AMI XML parsing, overlap filter & schemas
+│   ├── test_phase1.py               # Split integrity, AMI XML parsing, overlap filter, downloader & schemas
 │   ├── test_phase2.py               # Audio, VAD, ASR helpers, diarization, alignment & pipeline
-│   └── test_phase3.py               # Whisper collator, leakage guard, WER, Hungarian eval & notebook
+│   └── test_phase3.py               # Whisper collator, leakage guard, VAD tuning, WER, Hungarian eval & notebook
 ├── pyproject.toml
 └── requirements.txt
 ```
@@ -107,41 +108,49 @@ pytest -v
 
 ---
 
-## Training, Evaluation & Inference (Google Colab A100)
+## End-to-End Training, Evaluation & Inference
 
-The complete GPU workflow—dataset staging on Google Drive + local NVMe, `bf16` Whisper fine-tuning, held-out test evaluation, visualization, and multilingual transcription—is orchestrated in [`notebooks/run_on_colab_a100.ipynb`](notebooks/run_on_colab_a100.ipynb).
+The full MeetingAI workflow—AMI corpus preparation, Whisper fine-tuning, validation-only VAD sensitivity tuning, held-out test ASR and diarization evaluation, audio feature visualization, and multilingual transcription—is organized in [`notebooks/meetingai_pipeline.ipynb`](notebooks/meetingai_pipeline.ipynb). A CUDA GPU runtime is recommended for fine-tuning and full held-out test evaluation.
 
 Equivalent CLI commands for each stage:
 
 ```bash
 # 1. Download AMI recordings + v1.6.2 annotations and generate train/val/test manifests
 python scripts/prepare_ami.py \
-  --audio-dir /content/drive/MyDrive/MeetingAI_Workspace/raw/audio \
-  --annotations-dir /content/drive/MyDrive/MeetingAI_Workspace/raw/annotations \
-  --manifests-dir /content/drive/MyDrive/MeetingAI_Workspace/manifests \
+  --audio-dir /path/to/workspace/raw/audio \
+  --annotations-dir /path/to/workspace/raw/annotations \
+  --manifests-dir /path/to/workspace/manifests \
   --download --workers 2
 
 # 2. Fine-tune openai/whisper-small.en in bf16 (add --use-lora for LoRA)
 python scripts/train_whisper.py \
-  --train-manifest /content/drive/MyDrive/MeetingAI_Workspace/manifests/train.json \
-  --val-manifest /content/drive/MyDrive/MeetingAI_Workspace/manifests/val.json \
-  --audio-dir /content/local_data/audio \
-  --output-dir /content/drive/MyDrive/MeetingAI_Workspace/checkpoints/whisper_small_en_ami \
+  --train-manifest /path/to/workspace/manifests/train.json \
+  --val-manifest /path/to/workspace/manifests/val.json \
+  --audio-dir /path/to/local_audio \
+  --output-dir /path/to/workspace/checkpoints/whisper_small_en_ami \
   --epochs 3 --lr 1e-5 --batch-size 16 --grad-accum 2 --save-dtype bf16 \
   --resume-from-checkpoint auto
 
-# 3. Evaluate baseline vs. fine-tuned ASR (WER) and ECAPA + K-Means diarization on held-out test meetings
-python scripts/evaluate_test.py \
-  --audio-dir /content/local_data/audio \
-  --annotations-dir /content/drive/MyDrive/MeetingAI_Workspace/raw/annotations \
-  --finetuned-checkpoint /content/drive/MyDrive/MeetingAI_Workspace/checkpoints/whisper_small_en_ami/best_model \
-  --results-dir /content/drive/MyDrive/MeetingAI_Workspace/results
+# 3. Tune energy VAD sensitivity strictly on the 8 Validation meetings (ES2003a–d, ES2011a–d)
+python scripts/tune_vad.py \
+  --audio-dir /path/to/local_audio \
+  --annotations-dir /path/to/workspace/raw/annotations \
+  --output /path/to/workspace/results/best_vad_config.json
 
-# 4. Run end-to-end inference on a single meeting recording (--mode baseline | finetuned | multilingual)
+# 4. Evaluate baseline vs. fine-tuned ASR (WER) and ECAPA + K-Means diarization on held-out test meetings
+python scripts/evaluate_test.py \
+  --audio-dir /path/to/local_audio \
+  --annotations-dir /path/to/workspace/raw/annotations \
+  --finetuned-checkpoint /path/to/workspace/checkpoints/whisper_small_en_ami/best_model \
+  --vad-config /path/to/workspace/results/best_vad_config.json \
+  --results-dir /path/to/workspace/results \
+  --force-rerun
+
+# 5. Run end-to-end inference on a single meeting recording (--mode baseline | finetuned | multilingual)
 python scripts/run_inference.py \
   --audio /path/to/meeting.wav \
   --num-speakers 4 \
   --mode finetuned \
-  --checkpoint /content/drive/MyDrive/MeetingAI_Workspace/checkpoints/whisper_small_en_ami/best_model \
+  --checkpoint /path/to/workspace/checkpoints/whisper_small_en_ami/best_model \
   --output-txt transcript.txt --output-json transcript.json
 ```

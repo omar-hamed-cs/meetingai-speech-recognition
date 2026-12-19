@@ -21,7 +21,9 @@ from meetingai.evaluation import (
     compute_word_errors,
     evaluate_speaker_turns,
     evaluate_test_suite,
+    load_vad_config_json,
     normalize_english_text,
+    tune_vad_on_validation,
 )
 from meetingai.finetune import (
     WhisperDataCollator,
@@ -398,29 +400,111 @@ def test_evaluate_test_suite_caching_and_artifacts(tmp_path: Path) -> None:
 
 
 # ---------------------------------------------------------------------------
-# 6. Colab A100 Notebook nbformat JSON validity & syntax check
+# 6. Validation-only VAD tuning (zero test leakage & JSON config loading)
 # ---------------------------------------------------------------------------
 
 
-def test_colab_a100_notebook_is_valid_nbformat_json() -> None:
-    nb_path = Path(__file__).resolve().parents[1] / "notebooks" / "run_on_colab_a100.ipynb"
+def test_validation_vad_tuning_and_config_loading(tmp_path: Path) -> None:
+    audio_dir = tmp_path / "audio"
+    ann_dir = tmp_path / "annotations"
+    audio_dir.mkdir()
+    (ann_dir / "words").mkdir(parents=True)
+    (ann_dir / "segments").mkdir(parents=True)
+
+    sr = 16000
+    # 6s synthetic validation recording:
+    # - brief loud spike at [0.05, 0.08] (amplitude 1.0) so peak normalization crushes speech
+    # - quiet speaker utterance at [1.0, 4.0] (amplitude 0.004 -> RMS ~0.0028 < default 0.005 floor)
+    # - silence on [4.0, 6.0]
+    sig = np.zeros(sr * 6, dtype=np.float32)
+    sig[int(0.05 * sr) : int(0.08 * sr)] = 1.0
+    t_speech = np.arange(sr * 3, dtype=np.float32) / float(sr)
+    sig[int(1.0 * sr) : int(4.0 * sr)] = (
+        0.004 * np.sin(2.0 * np.pi * 260.0 * t_speech)
+    ).astype(np.float32)
+    sf.write(str(audio_dir / "ES2003a.Mix-Headset.wav"), sig, sr)
+
+    words_xml = """<?xml version="1.0" encoding="ISO-8859-1"?>
+<nite:root nite:id="ES2003a.A.words" xmlns:nite="http://nite.sourceforge.net/">
+  <w nite:id="ES2003a.A.words0" starttime="1.0" endtime="2.5">quiet</w>
+  <w nite:id="ES2003a.A.words1" starttime="2.5" endtime="4.0">speech</w>
+</nite:root>
+"""
+    segs_xml = """<?xml version="1.0" encoding="ISO-8859-1"?>
+<nite:root nite:id="ES2003a.A.segments" xmlns:nite="http://nite.sourceforge.net/">
+  <segment nite:id="ES2003a.A.segs.1" transcriber_start="1.0" transcriber_end="4.0">
+    <nite:child href="ES2003a.A.words.xml#id(ES2003a.A.words0)..id(ES2003a.A.words1)"/>
+  </segment>
+</nite:root>
+"""
+    (ann_dir / "words" / "ES2003a.A.words.xml").write_text(words_xml, encoding="utf-8")
+    (ann_dir / "segments" / "ES2003a.A.segments.xml").write_text(segs_xml, encoding="utf-8")
+
+    cfg = load_config()
+
+    # Must strictly refuse held-out test meetings
+    with pytest.raises(ValueError, match="Refusing to tune VAD on held-out test"):
+        tune_vad_on_validation(
+            audio_dir=audio_dir,
+            annotations_dir=ann_dir,
+            config=cfg,
+            meetings=["ES2004a"],
+        )
+
+    out_json = tmp_path / "best_vad_config.json"
+    result = tune_vad_on_validation(
+        audio_dir=audio_dir,
+        annotations_dir=ann_dir,
+        output_path=out_json,
+        config=cfg,
+        meetings=["ES2003a"],
+        percentiles=(5.0, 10.0),
+        multipliers=(1.4, 1.8),
+        min_floors=(0.001, 0.002),
+        hangovers=(0.20,),
+        min_speech_secs=(0.15,),
+    )
+    assert out_json.is_file()
+    assert result["baseline_metrics"]["missed_speech_rate_pct"] > 50.0
+    assert result["best_metrics"]["missed_speech_rate_pct"] < 10.0
+    assert result["best_metrics"]["speech_f1_pct"] > result["baseline_metrics"]["speech_f1_pct"]
+    assert "BASE" in result["comparison_table"]
+
+    loaded_vad = load_vad_config_json(out_json)
+    assert loaded_vad.adaptive_min_floor <= 0.002
+    assert loaded_vad.max_chunk_sec == pytest.approx(30.0)
+
+
+# ---------------------------------------------------------------------------
+# 7. MeetingAI Pipeline Notebook nbformat JSON validity & syntax check
+# ---------------------------------------------------------------------------
+
+
+def test_meetingai_pipeline_notebook_is_valid_nbformat_json() -> None:
+    nb_path = Path(__file__).resolve().parents[1] / "notebooks" / "meetingai_pipeline.ipynb"
     assert nb_path.is_file()
 
-    nb = json.loads(nb_path.read_text(encoding="utf-8"))
+    raw_text = nb_path.read_text(encoding="utf-8")
+    assert "A100" not in raw_text
+
+    nb = json.loads(raw_text)
     assert nb["nbformat"] == 4
-    assert isinstance(nb["cells"], list) and len(nb["cells"]) >= 6
+    assert isinstance(nb["cells"], list) and len(nb["cells"]) >= 9
 
     code_cells = [c for c in nb["cells"] if c.get("cell_type") == "code"]
-    assert len(code_cells) == 8
+    assert len(code_cells) == 9
 
     all_code = "\n".join("".join(c["source"]) for c in code_cells)
     for expected_token in (
         "nvidia-smi",
         "MeetingAI_Workspace",
         "/content/local_data/audio",
+        "importlib.invalidate_caches()",
         "scripts/prepare_ami.py",
         "scripts/train_whisper.py",
+        "scripts/tune_vad.py",
         "scripts/evaluate_test.py",
+        "--vad-config",
         'model_mode="multilingual"',
     ):
         assert expected_token in all_code

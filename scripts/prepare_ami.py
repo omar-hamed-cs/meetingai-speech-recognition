@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """CLI for downloading AMI Edinburgh Scenario meetings and building train/val/test manifests.
 
-Intended to be executed on Google Colab A100 (persisting data on Google Drive).
+Intended for GPU/cloud execution (e.g., Google Colab with persistent Drive storage).
 Do NOT run `--download` for the full 60-meeting corpus on a lightweight local laptop.
 """
 

@@ -15,8 +15,9 @@ Implements Sections 5, 6, and 7:
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 import inspect
+import itertools
 import json
 import logging
 import math
@@ -38,8 +39,12 @@ from meetingai.dataset import (
     parse_meeting_annotations,
 )
 from meetingai.diarization import SpeakerDiarizer, SpeakerEmbedder
-from meetingai.schemas import PipelineResult, SpeakerTurn, TimeSegment
-from meetingai.vad import detect_speech_segments
+from meetingai.schemas import PipelineResult, SpeakerTurn, TimeSegment, VADConfig
+from meetingai.vad import (
+    compute_frame_rms,
+    detect_speech_segments,
+    detect_speech_segments_from_energies,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -1301,3 +1306,288 @@ def evaluate_test_suite(
     (out_root / "evaluation_report.md").write_text(report_md, encoding="utf-8")
 
     return summary
+
+
+# ---------------------------------------------------------------------------
+# Validation-Only Energy VAD Sensitivity Tuning (Zero Test Leakage)
+# ---------------------------------------------------------------------------
+
+
+def load_vad_config_json(path: str | Path) -> VADConfig:
+    """Load a `VADConfig` from `best_vad_config.json` or a flat JSON config file."""
+    cfg_path = Path(path)
+    if not cfg_path.is_file():
+        raise FileNotFoundError(f"VAD config JSON not found: {cfg_path}")
+    payload = json.loads(cfg_path.read_text(encoding="utf-8"))
+    if not isinstance(payload, dict):
+        raise ValueError(f"VAD config JSON must be an object: {cfg_path}")
+    raw_vad = payload.get("vad_config", payload)
+    if not isinstance(raw_vad, dict):
+        raise ValueError(f"`vad_config` entry must be a JSON object in {cfg_path}")
+
+    valid_fields = set(VADConfig.__dataclass_fields__.keys())
+    unknown = set(raw_vad.keys()) - valid_fields
+    if unknown:
+        raise ValueError(f"Unknown VADConfig keys in {cfg_path}: {sorted(unknown)}")
+    return VADConfig(**raw_vad)
+
+
+def _segments_to_frame_mask(
+    intervals: Sequence[tuple[float, float]],
+    n_frames: int,
+    frame_step_sec: float,
+) -> np.ndarray:
+    mask = np.zeros(n_frames, dtype=bool)
+    for s_t, e_t in intervals:
+        if e_t <= s_t or e_t <= 0.0:
+            continue
+        i0 = max(0, int(math.ceil(s_t / frame_step_sec - 0.5 - 1e-12)))
+        i1 = min(n_frames, int(math.ceil(e_t / frame_step_sec - 0.5 - 1e-12)))
+        if i1 > i0:
+            mask[i0:i1] = True
+    return mask
+
+
+@dataclass(frozen=True)
+class VADTuningCandidate:
+    """Frame-level validation speech-detection metrics for one `VADConfig` candidate."""
+
+    vad_config: VADConfig
+    missed_speech_rate: float
+    false_alarm_rate: float
+    precision: float
+    recall: float
+    speech_f1: float
+    total_chunks: int
+    ref_speech_frames: int
+    total_frames: int
+    is_baseline: bool = False
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "is_baseline": self.is_baseline,
+            "missed_speech_rate_pct": round(self.missed_speech_rate * 100.0, 2),
+            "false_alarm_rate_pct": round(self.false_alarm_rate * 100.0, 2),
+            "precision_pct": round(self.precision * 100.0, 2),
+            "recall_pct": round(self.recall * 100.0, 2),
+            "speech_f1_pct": round(self.speech_f1 * 100.0, 2),
+            "total_chunks": int(self.total_chunks),
+            "ref_speech_frames": int(self.ref_speech_frames),
+            "total_frames": int(self.total_frames),
+            "vad_config": asdict(self.vad_config),
+        }
+
+
+def format_vad_tuning_table(
+    baseline: VADTuningCandidate,
+    top_candidates: Sequence[VADTuningCandidate],
+) -> str:
+    """Format a concise comparison table of Missed Speech, False Alarm, and Speech F1."""
+    header = (
+        f"{'Rank':<6} {'Pctl':>5} {'Mult':>5} {'Floor':>7} {'Hang':>5} {'MinS':>5} "
+        f"{'Missed%':>8} {'FA%':>7} {'F1%':>7} {'Chunks':>7}"
+    )
+    sep = "-" * len(header)
+    lines = [header, sep]
+
+    def _row(label: str, c: VADTuningCandidate) -> str:
+        vc = c.vad_config
+        return (
+            f"{label:<6} {vc.adaptive_percentile:>5.1f} {vc.adaptive_multiplier:>5.2f} "
+            f"{vc.adaptive_min_floor:>7.4f} {vc.hangover_sec:>5.2f} {vc.min_speech_sec:>5.2f} "
+            f"{c.missed_speech_rate * 100.0:>8.2f} {c.false_alarm_rate * 100.0:>7.2f} "
+            f"{c.speech_f1 * 100.0:>7.2f} {c.total_chunks:>7d}"
+        )
+
+    lines.append(_row("BASE", baseline))
+    lines.append(sep)
+    for idx, cand in enumerate(top_candidates, start=1):
+        lines.append(_row(f"#{idx}", cand))
+    return "\n".join(lines)
+
+
+def tune_vad_on_validation(
+    audio_dir: str | Path,
+    annotations_dir: str | Path,
+    output_path: str | Path | None = None,
+    config: MeetingAIConfig | None = None,
+    meetings: Sequence[str] | None = None,
+    percentiles: Sequence[float] = (5.0, 10.0),
+    multipliers: Sequence[float] = (1.4, 1.8, 2.2),
+    min_floors: Sequence[float] = (0.001, 0.002, 0.003),
+    hangovers: Sequence[float] = (0.20, 0.25),
+    min_speech_secs: Sequence[float] = (0.15, 0.20),
+    max_false_alarm_rate: float = 0.15,
+    top_k: int = 10,
+) -> dict[str, Any]:
+    """Sweep `VADConfig` strictly on Validation meetings (never Test) and export winner."""
+    cfg = config or MeetingAIConfig()
+    audio_root = Path(audio_dir)
+    ann_root = Path(annotations_dir)
+
+    val_meetings = (
+        list(meetings) if meetings is not None else list(cfg.ami.splits.val_meetings)
+    )
+    if not val_meetings:
+        raise ValueError("No validation meetings provided for VAD tuning.")
+
+    # Strict zero-leakage guard: refuse any held-out test meeting or session
+    test_meetings = set(cfg.ami.splits.test_meetings)
+    test_sessions = set(cfg.ami.splits.test_sessions)
+    leaked = [
+        m
+        for m in val_meetings
+        if m in test_meetings or (len(m) >= 2 and m[:-1] in test_sessions)
+    ]
+    if leaked:
+        raise ValueError(
+            f"Refusing to tune VAD on held-out test meeting(s): {sorted(leaked)}"
+        )
+
+    frame_step = float(cfg.evaluation.diarization_frame_step_sec)
+    base_vad = replace(cfg.vad, threshold_mode="adaptive")
+
+    # Preload audio, short-frame RMS energies, and reference 100 ms speech masks ONCE
+    precomputed: list[tuple[str, np.ndarray, np.ndarray, float, np.ndarray]] = []
+    for meeting_id in val_meetings:
+        wav_path = audio_root / f"{meeting_id}.Mix-Headset.wav"
+        loaded = load_audio(wav_path, config=cfg.audio)
+        frame_energies, frame_times = compute_frame_rms(
+            loaded.samples,
+            sample_rate=loaded.sample_rate,
+            frame_length_ms=base_vad.frame_length_ms,
+            hop_length_ms=base_vad.hop_length_ms,
+        )
+        ref_segments = parse_meeting_annotations(
+            meeting_id=meeting_id,
+            annotations_dir=ann_root,
+            speakers=cfg.ami.speakers,
+            audio_path=str(wav_path),
+        )
+        ref_intervals = [
+            (float(s.start_time), float(s.end_time))
+            for s in ref_segments
+            if s.end_time > s.start_time and s.start_time >= 0.0
+        ]
+        max_ref_end = max((e for _, e in ref_intervals), default=0.0)
+        horizon = max(loaded.duration_sec, max_ref_end)
+        n_frames = max(1, int(math.ceil(horizon / frame_step)))
+        ref_mask = _segments_to_frame_mask(ref_intervals, n_frames, frame_step)
+        precomputed.append(
+            (meeting_id, frame_energies, frame_times, loaded.duration_sec, ref_mask)
+        )
+
+    def _score_candidate(vad_cfg: VADConfig, is_baseline: bool = False) -> VADTuningCandidate:
+        tp = fp = fn = total_frames = ref_speech_frames = total_chunks = 0
+        for _, f_eng, f_times, dur_sec, ref_mask in precomputed:
+            vad_res = detect_speech_segments_from_energies(
+                frame_energies=f_eng,
+                frame_times=f_times,
+                total_duration=dur_sec,
+                config=vad_cfg,
+            )
+            total_chunks += len(vad_res.segments)
+            pred_intervals = [(s.start, s.end) for s in vad_res.segments]
+            pred_mask = _segments_to_frame_mask(pred_intervals, ref_mask.size, frame_step)
+
+            tp += int(np.sum(ref_mask & pred_mask))
+            fp += int(np.sum((~ref_mask) & pred_mask))
+            fn += int(np.sum(ref_mask & (~pred_mask)))
+            ref_speech_frames += int(np.sum(ref_mask))
+            total_frames += int(ref_mask.size)
+
+        missed_rate = (fn / ref_speech_frames) if ref_speech_frames > 0 else 0.0
+        fa_rate = (fp / total_frames) if total_frames > 0 else 0.0
+        precision = (tp / (tp + fp)) if (tp + fp) > 0 else 0.0
+        recall = (tp / (tp + fn)) if (tp + fn) > 0 else 0.0
+        speech_f1 = (
+            (2.0 * tp) / (2.0 * tp + fp + fn) if (2 * tp + fp + fn) > 0 else 0.0
+        )
+        return VADTuningCandidate(
+            vad_config=vad_cfg,
+            missed_speech_rate=missed_rate,
+            false_alarm_rate=fa_rate,
+            precision=precision,
+            recall=recall,
+            speech_f1=speech_f1,
+            total_chunks=total_chunks,
+            ref_speech_frames=ref_speech_frames,
+            total_frames=total_frames,
+            is_baseline=is_baseline,
+        )
+
+    baseline_result = _score_candidate(base_vad, is_baseline=True)
+
+    # Deduplicate candidate parameter tuples while always including the baseline config
+    seen_keys: set[tuple[float, float, float, float, float]] = set()
+    candidate_configs: list[tuple[VADConfig, bool]] = []
+
+    base_key = (
+        float(base_vad.adaptive_percentile),
+        float(base_vad.adaptive_multiplier),
+        float(base_vad.adaptive_min_floor),
+        float(base_vad.hangover_sec),
+        float(base_vad.min_speech_sec),
+    )
+    seen_keys.add(base_key)
+    candidate_configs.append((base_vad, True))
+
+    for pctl, mult, floor, hang, min_s in itertools.product(
+        percentiles, multipliers, min_floors, hangovers, min_speech_secs
+    ):
+        key = (float(pctl), float(mult), float(floor), float(hang), float(min_s))
+        if key in seen_keys:
+            continue
+        seen_keys.add(key)
+        candidate_configs.append(
+            (
+                replace(
+                    base_vad,
+                    adaptive_percentile=float(pctl),
+                    adaptive_multiplier=float(mult),
+                    adaptive_min_floor=float(floor),
+                    hangover_sec=float(hang),
+                    min_speech_sec=float(min_s),
+                ),
+                False,
+            )
+        )
+
+    scored: list[VADTuningCandidate] = [baseline_result]
+    for cand_cfg, is_base in candidate_configs[1:]:
+        scored.append(_score_candidate(cand_cfg, is_baseline=is_base))
+
+    eligible = [c for c in scored if c.false_alarm_rate <= max_false_alarm_rate + 1e-9]
+    pool = eligible if eligible else scored
+    pool.sort(
+        key=lambda c: (
+            -c.speech_f1,
+            c.missed_speech_rate,
+            c.false_alarm_rate,
+        )
+    )
+    best = pool[0]
+    top_list = pool[: max(1, int(top_k))]
+    table_text = format_vad_tuning_table(baseline_result, top_list)
+
+    payload: dict[str, Any] = {
+        "validation_meetings": val_meetings,
+        "selection_metric": "speech_f1",
+        "max_false_alarm_rate": float(max_false_alarm_rate),
+        "candidates_evaluated": len(scored),
+        "baseline_metrics": baseline_result.to_dict(),
+        "best_metrics": best.to_dict(),
+        "vad_config": asdict(best.vad_config),
+        "top_candidates": [c.to_dict() for c in top_list],
+        "comparison_table": table_text,
+    }
+
+    if output_path is not None:
+        out_file = Path(output_path)
+        out_file.parent.mkdir(parents=True, exist_ok=True)
+        out_file.write_text(
+            json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+
+    return payload

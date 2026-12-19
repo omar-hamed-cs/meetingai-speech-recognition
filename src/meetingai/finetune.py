@@ -1,8 +1,8 @@
 """Whisper fine-tuning pipeline for AMI Meeting Corpus (bf16 full FT & optional LoRA).
 
 Implements Section 5:
-- Reads Phase 1 train/val JSON manifests and slices 16 kHz mono audio on the fly from
-  local NVMe storage (`--audio-dir`), strictly enforcing zero test-session leakage.
+- Reads train/val JSON manifests and slices 16 kHz mono audio on the fly from
+  local disk (`--audio-dir`), strictly enforcing zero test-session leakage.
 - Pads log-Mel input features and tokenized labels with a custom `WhisperDataCollator`
   that masks ONLY padding positions to -100 via `attention_mask.ne(1)` (strictly
   preserving the real `eos_token_id` when `pad_token_id == eos_token_id`).
@@ -101,7 +101,7 @@ def assert_no_test_leakage(
 
 
 # ---------------------------------------------------------------------------
-# On-the-fly NVMe audio-slicing PyTorch Dataset
+# On-the-fly local audio-slicing PyTorch Dataset
 # ---------------------------------------------------------------------------
 
 
@@ -133,7 +133,7 @@ def read_audio_slice_16k(
 
 
 class AMISegmentDataset(Dataset):
-    """PyTorch Dataset slicing AMI clips directly from NVMe WAVs on the fly."""
+    """PyTorch Dataset slicing AMI clips directly from local WAV files on the fly."""
 
     def __init__(
         self,
@@ -229,7 +229,7 @@ class WhisperDataCollator:
 
 
 # ---------------------------------------------------------------------------
-# Checkpoint discovery & Seq2SeqTrainer execution (Colab A100 ready)
+# Checkpoint discovery & Seq2SeqTrainer execution
 # ---------------------------------------------------------------------------
 
 
@@ -361,7 +361,7 @@ def train_whisper_on_ami(
         model = get_peft_model(model, lora_cfg)
         model.print_trainable_parameters()
 
-    # 3. Build NVMe on-the-fly datasets and EOS-safe collator
+    # 3. Build on-the-fly audio-slicing datasets and EOS-safe collator
     max_target_pos = int(getattr(model.config, "max_target_positions", 448))
     train_dataset = AMISegmentDataset(
         clips=train_clips,

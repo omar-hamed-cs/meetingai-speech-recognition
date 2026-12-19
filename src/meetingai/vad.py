@@ -153,22 +153,14 @@ def _split_long_segment(
     return chunks
 
 
-def detect_speech_segments(
-    samples: np.ndarray,
-    sample_rate: int = 16000,
+def detect_speech_segments_from_energies(
+    frame_energies: np.ndarray,
+    frame_times: np.ndarray,
+    total_duration: float,
     config: VADConfig | None = None,
 ) -> VADResult:
-    """Run short-frame energy VAD, merge nearby intervals, and split >30s chunks."""
+    """Run threshold, merging, and <=30s splitting on precomputed short-frame RMS energies."""
     cfg = config or VADConfig()
-    y = np.asarray(samples, dtype=np.float32)
-    total_duration = float(y.size) / float(sample_rate) if y.size > 0 else 0.0
-
-    frame_energies, frame_times = compute_frame_rms(
-        y,
-        sample_rate=sample_rate,
-        frame_length_ms=cfg.frame_length_ms,
-        hop_length_ms=cfg.hop_length_ms,
-    )
     threshold_used = compute_energy_threshold(frame_energies, cfg)
 
     if frame_energies.size == 0 or total_duration <= 0.0:
@@ -240,4 +232,28 @@ def detect_speech_segments(
         frame_energies=frame_energies,
         frame_times=frame_times,
         threshold_used=threshold_used,
+    )
+
+
+def detect_speech_segments(
+    samples: np.ndarray,
+    sample_rate: int = 16000,
+    config: VADConfig | None = None,
+) -> VADResult:
+    """Run short-frame energy VAD, merge nearby intervals, and split >30s chunks."""
+    cfg = config or VADConfig()
+    y = np.asarray(samples, dtype=np.float32)
+    total_duration = float(y.size) / float(sample_rate) if y.size > 0 else 0.0
+
+    frame_energies, frame_times = compute_frame_rms(
+        y,
+        sample_rate=sample_rate,
+        frame_length_ms=cfg.frame_length_ms,
+        hop_length_ms=cfg.hop_length_ms,
+    )
+    return detect_speech_segments_from_energies(
+        frame_energies=frame_energies,
+        frame_times=frame_times,
+        total_duration=total_duration,
+        config=cfg,
     )
