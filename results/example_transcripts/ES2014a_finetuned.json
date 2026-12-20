@@ -1,0 +1,5963 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "metadata": {
+    "meeting_id": "ES2014a",
+    "model_mode": "finetuned",
+    "model_id": "/content/drive/MyDrive/MeetingAI_Workspace/checkpoints/whisper_small_en_ami/best_model",
+    "duration_sec": 1149.01,
+    "asr_runtime_sec": 17.9881,
+    "wer_pct": 19.5455
+  },
+  "features_summary": null,
+  "vad_segments": [
+    {
+      "start": 0.16,
+      "end": 4.545,
+      "duration": 4.385
+    },
+    {
+      "start": 6.92,
+      "end": 14.625,
+      "duration": 7.705
+    },
+    {
+      "start": 14.7,
+      "end": 20.975,
+      "duration": 6.275
+    },
+    {
+      "start": 21.07,
+      "end": 23.895,
+      "duration": 2.825
+    },
+    {
+      "start": 24.36,
+      "end": 29.015,
+      "duration": 4.655
+    },
+    {
+      "start": 29.14,
+      "end": 30.335,
+      "duration": 1.195
+    },
+    {
+      "start": 30.4,
+      "end": 32.275,
+      "duration": 1.875
+    },
+    {
+      "start": 33.97,
+      "end": 36.695,
+      "duration": 2.725
+    },
+    {
+      "start": 36.87,
+      "end": 40.425,
+      "duration": 3.555
+    },
+    {
+      "start": 40.46,
+      "end": 42.995,
+      "duration": 2.535
+    },
+    {
+      "start": 44.76,
+      "end": 46.715,
+      "duration": 1.955
+    },
+    {
+      "start": 48.26,
+      "end": 50.705,
+      "duration": 2.445
+    },
+    {
+      "start": 51.2,
+      "end": 52.795,
+      "duration": 1.595
+    },
+    {
+      "start": 54.13,
+      "end": 56.515,
+      "duration": 2.385
+    },
+    {
+      "start": 57.08,
+      "end": 58.055,
+      "duration": 0.975
+    },
+    {
+      "start": 60.09,
+      "end": 61.785,
+      "duration": 1.695
+    },
+    {
+      "start": 62.3,
+      "end": 63.185,
+      "duration": 0.885
+    },
+    {
+      "start": 63.89,
+      "end": 66.745,
+      "duration": 2.855
+    },
+    {
+      "start": 66.84,
+      "end": 68.845,
+      "duration": 2.005
+    },
+    {
+      "start": 70.09,
+      "end": 73.205,
+      "duration": 3.115
+    },
+    {
+      "start": 73.57,
+      "end": 76.675,
+      "duration": 3.105
+    },
+    {
+      "start": 76.73,
+      "end": 78.035,
+      "duration": 1.305
+    },
+    {
+      "start": 81.22,
+      "end": 84.185,
+      "duration": 2.965
+    },
+    {
+      "start": 84.81,
+      "end": 87.585,
+      "duration": 2.775
+    },
+    {
+      "start": 89.89,
+      "end": 94.035,
+      "duration": 4.145
+    },
+    {
+      "start": 95.66,
+      "end": 98.725,
+      "duration": 3.065
+    },
+    {
+      "start": 99.37,
+      "end": 104.345,
+      "duration": 4.975
+    },
+    {
+      "start": 104.62,
+      "end": 122.835,
+      "duration": 18.215
+    },
+    {
+      "start": 125.48,
+      "end": 127.215,
+      "duration": 1.735
+    },
+    {
+      "start": 127.25,
+      "end": 130.865,
+      "duration": 3.615
+    },
+    {
+      "start": 132.34,
+      "end": 139.775,
+      "duration": 7.435
+    },
+    {
+      "start": 139.85,
+      "end": 142.795,
+      "duration": 2.945
+    },
+    {
+      "start": 143.32,
+      "end": 144.415,
+      "duration": 1.095
+    },
+    {
+      "start": 145.69,
+      "end": 147.755,
+      "duration": 2.065
+    },
+    {
+      "start": 156.65,
+      "end": 158.445,
+      "duration": 1.795
+    },
+    {
+      "start": 158.55,
+      "end": 161.245,
+      "duration": 2.695
+    },
+    {
+      "start": 161.49,
+      "end": 165.045,
+      "duration": 3.555
+    },
+    {
+      "start": 165.15,
+      "end": 166.765,
+      "duration": 1.615
+    },
+    {
+      "start": 167.6,
+      "end": 171.495,
+      "duration": 3.895
+    },
+    {
+      "start": 172.42,
+      "end": 175.995,
+      "duration": 3.575
+    },
+    {
+      "start": 176.61,
+      "end": 178.055,
+      "duration": 1.445
+    },
+    {
+      "start": 178.58,
+      "end": 180.635,
+      "duration": 2.055
+    },
+    {
+      "start": 181.49,
+      "end": 185.805,
+      "duration": 4.315
+    },
+    {
+      "start": 185.89,
+      "end": 187.465,
+      "duration": 1.575
+    },
+    {
+      "start": 188.78,
+      "end": 193.105,
+      "duration": 4.325
+    },
+    {
+      "start": 193.4,
+      "end": 196.565,
+      "duration": 3.165
+    },
+    {
+      "start": 196.87,
+      "end": 199.125,
+      "duration": 2.255
+    },
+    {
+      "start": 200.04,
+      "end": 206.325,
+      "duration": 6.285
+    },
+    {
+      "start": 206.84,
+      "end": 212.435,
+      "duration": 5.595
+    },
+    {
+      "start": 212.63,
+      "end": 214.365,
+      "duration": 1.735
+    },
+    {
+      "start": 217.18,
+      "end": 220.045,
+      "duration": 2.865
+    },
+    {
+      "start": 221.31,
+      "end": 225.535,
+      "duration": 4.225
+    },
+    {
+      "start": 225.99,
+      "end": 226.715,
+      "duration": 0.725
+    },
+    {
+      "start": 227.54,
+      "end": 228.455,
+      "duration": 0.915
+    },
+    {
+      "start": 228.5,
+      "end": 231.515,
+      "duration": 3.015
+    },
+    {
+      "start": 231.72,
+      "end": 236.695,
+      "duration": 4.975
+    },
+    {
+      "start": 239.06,
+      "end": 247.135,
+      "duration": 8.075
+    },
+    {
+      "start": 247.72,
+      "end": 248.645,
+      "duration": 0.925
+    },
+    {
+      "start": 250.2,
+      "end": 251.105,
+      "duration": 0.905
+    },
+    {
+      "start": 251.48,
+      "end": 253.865,
+      "duration": 2.385
+    },
+    {
+      "start": 253.98,
+      "end": 255.515,
+      "duration": 1.535
+    },
+    {
+      "start": 255.53,
+      "end": 259.035,
+      "duration": 3.505
+    },
+    {
+      "start": 259.21,
+      "end": 261.825,
+      "duration": 2.615
+    },
+    {
+      "start": 262.08,
+      "end": 266.955,
+      "duration": 4.875
+    },
+    {
+      "start": 267.81,
+      "end": 275.655,
+      "duration": 7.845
+    },
+    {
+      "start": 275.96,
+      "end": 277.445,
+      "duration": 1.485
+    },
+    {
+      "start": 277.56,
+      "end": 285.385,
+      "duration": 7.825
+    },
+    {
+      "start": 285.96,
+      "end": 286.865,
+      "duration": 0.905
+    },
+    {
+      "start": 287.81,
+      "end": 303.845,
+      "duration": 16.035
+    },
+    {
+      "start": 304.61,
+      "end": 313.795,
+      "duration": 9.185
+    },
+    {
+      "start": 313.98,
+      "end": 316.195,
+      "duration": 2.215
+    },
+    {
+      "start": 316.25,
+      "end": 317.025,
+      "duration": 0.775
+    },
+    {
+      "start": 317.06,
+      "end": 318.035,
+      "duration": 0.975
+    },
+    {
+      "start": 318.28,
+      "end": 322.045,
+      "duration": 3.765
+    },
+    {
+      "start": 322.47,
+      "end": 323.595,
+      "duration": 1.125
+    },
+    {
+      "start": 323.72,
+      "end": 327.575,
+      "duration": 3.855
+    },
+    {
+      "start": 327.58,
+      "end": 328.335,
+      "duration": 0.755
+    },
+    {
+      "start": 328.41,
+      "end": 329.615,
+      "duration": 1.205
+    },
+    {
+      "start": 331.0,
+      "end": 334.015,
+      "duration": 3.015
+    },
+    {
+      "start": 335.28,
+      "end": 337.215,
+      "duration": 1.935
+    },
+    {
+      "start": 338.19,
+      "end": 338.945,
+      "duration": 0.755
+    },
+    {
+      "start": 339.31,
+      "end": 341.585,
+      "duration": 2.275
+    },
+    {
+      "start": 341.88,
+      "end": 358.175,
+      "duration": 16.295
+    },
+    {
+      "start": 359.46,
+      "end": 361.785,
+      "duration": 2.325
+    },
+    {
+      "start": 362.61,
+      "end": 368.275,
+      "duration": 5.665
+    },
+    {
+      "start": 368.42,
+      "end": 380.405,
+      "duration": 11.985
+    },
+    {
+      "start": 380.45,
+      "end": 381.965,
+      "duration": 1.515
+    },
+    {
+      "start": 383.36,
+      "end": 391.805,
+      "duration": 8.445
+    },
+    {
+      "start": 391.93,
+      "end": 394.285,
+      "duration": 2.355
+    },
+    {
+      "start": 394.43,
+      "end": 398.845,
+      "duration": 4.415
+    },
+    {
+      "start": 399.68,
+      "end": 401.765,
+      "duration": 2.085
+    },
+    {
+      "start": 402.37,
+      "end": 406.985,
+      "duration": 4.615
+    },
+    {
+      "start": 407.19,
+      "end": 412.175,
+      "duration": 4.985
+    },
+    {
+      "start": 412.74,
+      "end": 418.225,
+      "duration": 5.485
+    },
+    {
+      "start": 422.81,
+      "end": 424.915,
+      "duration": 2.105
+    },
+    {
+      "start": 424.95,
+      "end": 435.625,
+      "duration": 10.675
+    },
+    {
+      "start": 436.01,
+      "end": 438.785,
+      "duration": 2.775
+    },
+    {
+      "start": 438.8,
+      "end": 439.685,
+      "duration": 0.885
+    },
+    {
+      "start": 442.23,
+      "end": 443.485,
+      "duration": 1.255
+    },
+    {
+      "start": 443.76,
+      "end": 449.085,
+      "duration": 5.325
+    },
+    {
+      "start": 449.95,
+      "end": 458.855,
+      "duration": 8.905
+    },
+    {
+      "start": 459.5,
+      "end": 461.705,
+      "duration": 2.205
+    },
+    {
+      "start": 462.93,
+      "end": 465.355,
+      "duration": 2.425
+    },
+    {
+      "start": 465.47,
+      "end": 467.365,
+      "duration": 1.895
+    },
+    {
+      "start": 468.8,
+      "end": 469.995,
+      "duration": 1.195
+    },
+    {
+      "start": 470.7,
+      "end": 477.395,
+      "duration": 6.695
+    },
+    {
+      "start": 479.55,
+      "end": 480.475,
+      "duration": 0.925
+    },
+    {
+      "start": 482.3,
+      "end": 484.175,
+      "duration": 1.875
+    },
+    {
+      "start": 485.38,
+      "end": 488.765,
+      "duration": 3.385
+    },
+    {
+      "start": 488.82,
+      "end": 490.075,
+      "duration": 1.255
+    },
+    {
+      "start": 490.47,
+      "end": 491.405,
+      "duration": 0.935
+    },
+    {
+      "start": 493.07,
+      "end": 494.015,
+      "duration": 0.945
+    },
+    {
+      "start": 495.71,
+      "end": 499.425,
+      "duration": 3.715
+    },
+    {
+      "start": 500.5,
+      "end": 501.535,
+      "duration": 1.035
+    },
+    {
+      "start": 502.52,
+      "end": 507.535,
+      "duration": 5.015
+    },
+    {
+      "start": 507.83,
+      "end": 511.505,
+      "duration": 3.675
+    },
+    {
+      "start": 511.63,
+      "end": 516.845,
+      "duration": 5.215
+    },
+    {
+      "start": 516.86,
+      "end": 520.155,
+      "duration": 3.295
+    },
+    {
+      "start": 520.21,
+      "end": 525.105,
+      "duration": 4.895
+    },
+    {
+      "start": 525.44,
+      "end": 530.745,
+      "duration": 5.305
+    },
+    {
+      "start": 530.76,
+      "end": 531.875,
+      "duration": 1.115
+    },
+    {
+      "start": 532.43,
+      "end": 534.985,
+      "duration": 2.555
+    },
+    {
+      "start": 535.93,
+      "end": 537.965,
+      "duration": 2.035
+    },
+    {
+      "start": 538.98,
+      "end": 544.215,
+      "duration": 5.235
+    },
+    {
+      "start": 545.04,
+      "end": 547.005,
+      "duration": 1.965
+    },
+    {
+      "start": 548.95,
+      "end": 563.355,
+      "duration": 14.405
+    },
+    {
+      "start": 563.62,
+      "end": 564.575,
+      "duration": 0.955
+    },
+    {
+      "start": 566.74,
+      "end": 568.955,
+      "duration": 2.215
+    },
+    {
+      "start": 570.66,
+      "end": 571.395,
+      "duration": 0.735
+    },
+    {
+      "start": 574.21,
+      "end": 575.915,
+      "duration": 1.705
+    },
+    {
+      "start": 576.18,
+      "end": 580.575,
+      "duration": 4.395
+    },
+    {
+      "start": 580.75,
+      "end": 584.695,
+      "duration": 3.945
+    },
+    {
+      "start": 584.92,
+      "end": 588.995,
+      "duration": 4.075
+    },
+    {
+      "start": 589.4,
+      "end": 590.465,
+      "duration": 1.065
+    },
+    {
+      "start": 590.53,
+      "end": 591.785,
+      "duration": 1.255
+    },
+    {
+      "start": 591.83,
+      "end": 595.985,
+      "duration": 4.155
+    },
+    {
+      "start": 596.1,
+      "end": 597.065,
+      "duration": 0.965
+    },
+    {
+      "start": 597.64,
+      "end": 609.215,
+      "duration": 11.575
+    },
+    {
+      "start": 610.73,
+      "end": 613.365,
+      "duration": 2.635
+    },
+    {
+      "start": 613.81,
+      "end": 628.095,
+      "duration": 14.285
+    },
+    {
+      "start": 628.1,
+      "end": 630.375,
+      "duration": 2.275
+    },
+    {
+      "start": 630.55,
+      "end": 631.345,
+      "duration": 0.795
+    },
+    {
+      "start": 631.83,
+      "end": 632.845,
+      "duration": 1.015
+    },
+    {
+      "start": 632.86,
+      "end": 639.555,
+      "duration": 6.695
+    },
+    {
+      "start": 641.47,
+      "end": 643.545,
+      "duration": 2.075
+    },
+    {
+      "start": 644.93,
+      "end": 647.395,
+      "duration": 2.465
+    },
+    {
+      "start": 648.5,
+      "end": 649.375,
+      "duration": 0.875
+    },
+    {
+      "start": 649.7,
+      "end": 654.325,
+      "duration": 4.625
+    },
+    {
+      "start": 654.46,
+      "end": 655.585,
+      "duration": 1.125
+    },
+    {
+      "start": 655.62,
+      "end": 661.385,
+      "duration": 5.765
+    },
+    {
+      "start": 662.7,
+      "end": 666.335,
+      "duration": 3.635
+    },
+    {
+      "start": 666.41,
+      "end": 668.725,
+      "duration": 2.315
+    },
+    {
+      "start": 669.28,
+      "end": 675.335,
+      "duration": 6.055
+    },
+    {
+      "start": 676.73,
+      "end": 679.845,
+      "duration": 3.115
+    },
+    {
+      "start": 680.04,
+      "end": 683.865,
+      "duration": 3.825
+    },
+    {
+      "start": 684.82,
+      "end": 690.745,
+      "duration": 5.925
+    },
+    {
+      "start": 691.79,
+      "end": 694.345,
+      "duration": 2.555
+    },
+    {
+      "start": 696.69,
+      "end": 700.855,
+      "duration": 4.165
+    },
+    {
+      "start": 701.01,
+      "end": 703.335,
+      "duration": 2.325
+    },
+    {
+      "start": 703.5,
+      "end": 708.835,
+      "duration": 5.335
+    },
+    {
+      "start": 709.8,
+      "end": 711.845,
+      "duration": 2.045
+    },
+    {
+      "start": 716.17,
+      "end": 719.375,
+      "duration": 3.205
+    },
+    {
+      "start": 719.63,
+      "end": 721.475,
+      "duration": 1.845
+    },
+    {
+      "start": 721.82,
+      "end": 723.445,
+      "duration": 1.625
+    },
+    {
+      "start": 723.97,
+      "end": 726.045,
+      "duration": 2.075
+    },
+    {
+      "start": 726.13,
+      "end": 731.065,
+      "duration": 4.935
+    },
+    {
+      "start": 731.45,
+      "end": 740.455,
+      "duration": 9.005
+    },
+    {
+      "start": 740.58,
+      "end": 744.725,
+      "duration": 4.145
+    },
+    {
+      "start": 745.04,
+      "end": 747.345,
+      "duration": 2.305
+    },
+    {
+      "start": 747.58,
+      "end": 750.715,
+      "duration": 3.135
+    },
+    {
+      "start": 750.75,
+      "end": 752.835,
+      "duration": 2.085
+    },
+    {
+      "start": 753.01,
+      "end": 757.635,
+      "duration": 4.625
+    },
+    {
+      "start": 758.59,
+      "end": 764.605,
+      "duration": 6.015
+    },
+    {
+      "start": 765.61,
+      "end": 767.405,
+      "duration": 1.795
+    },
+    {
+      "start": 767.55,
+      "end": 771.535,
+      "duration": 3.985
+    },
+    {
+      "start": 771.72,
+      "end": 772.845,
+      "duration": 1.125
+    },
+    {
+      "start": 776.31,
+      "end": 785.035,
+      "duration": 8.725
+    },
+    {
+      "start": 786.03,
+      "end": 787.645,
+      "duration": 1.615
+    },
+    {
+      "start": 788.11,
+      "end": 790.495,
+      "duration": 2.385
+    },
+    {
+      "start": 791.06,
+      "end": 795.335,
+      "duration": 4.275
+    },
+    {
+      "start": 795.74,
+      "end": 798.075,
+      "duration": 2.335
+    },
+    {
+      "start": 798.76,
+      "end": 806.095,
+      "duration": 7.335
+    },
+    {
+      "start": 806.25,
+      "end": 807.695,
+      "duration": 1.445
+    },
+    {
+      "start": 807.99,
+      "end": 809.705,
+      "duration": 1.715
+    },
+    {
+      "start": 810.42,
+      "end": 813.005,
+      "duration": 2.585
+    },
+    {
+      "start": 813.89,
+      "end": 819.785,
+      "duration": 5.895
+    },
+    {
+      "start": 820.22,
+      "end": 826.685,
+      "duration": 6.465
+    },
+    {
+      "start": 827.02,
+      "end": 828.095,
+      "duration": 1.075
+    },
+    {
+      "start": 830.49,
+      "end": 832.945,
+      "duration": 2.455
+    },
+    {
+      "start": 834.38,
+      "end": 836.535,
+      "duration": 2.155
+    },
+    {
+      "start": 837.53,
+      "end": 838.505,
+      "duration": 0.975
+    },
+    {
+      "start": 838.64,
+      "end": 851.035,
+      "duration": 12.395
+    },
+    {
+      "start": 851.24,
+      "end": 852.755,
+      "duration": 1.515
+    },
+    {
+      "start": 853.55,
+      "end": 854.745,
+      "duration": 1.195
+    },
+    {
+      "start": 854.8,
+      "end": 859.385,
+      "duration": 4.585
+    },
+    {
+      "start": 859.43,
+      "end": 869.385,
+      "duration": 9.955
+    },
+    {
+      "start": 869.5,
+      "end": 872.535,
+      "duration": 3.035
+    },
+    {
+      "start": 872.9,
+      "end": 876.015,
+      "duration": 3.115
+    },
+    {
+      "start": 876.3,
+      "end": 894.565,
+      "duration": 18.265
+    },
+    {
+      "start": 894.57,
+      "end": 896.415,
+      "duration": 1.845
+    },
+    {
+      "start": 896.44,
+      "end": 897.735,
+      "duration": 1.295
+    },
+    {
+      "start": 897.8,
+      "end": 901.285,
+      "duration": 3.485
+    },
+    {
+      "start": 901.42,
+      "end": 903.345,
+      "duration": 1.925
+    },
+    {
+      "start": 903.48,
+      "end": 907.335,
+      "duration": 3.855
+    },
+    {
+      "start": 907.38,
+      "end": 909.055,
+      "duration": 1.675
+    },
+    {
+      "start": 909.37,
+      "end": 912.075,
+      "duration": 2.705
+    },
+    {
+      "start": 912.13,
+      "end": 915.255,
+      "duration": 3.125
+    },
+    {
+      "start": 915.51,
+      "end": 916.985,
+      "duration": 1.475
+    },
+    {
+      "start": 918.29,
+      "end": 921.415,
+      "duration": 3.125
+    },
+    {
+      "start": 921.48,
+      "end": 939.305,
+      "duration": 17.825
+    },
+    {
+      "start": 939.64,
+      "end": 941.245,
+      "duration": 1.605
+    },
+    {
+      "start": 941.54,
+      "end": 942.875,
+      "duration": 1.335
+    },
+    {
+      "start": 943.1,
+      "end": 945.685,
+      "duration": 2.585
+    },
+    {
+      "start": 945.77,
+      "end": 952.015,
+      "duration": 6.245
+    },
+    {
+      "start": 952.2,
+      "end": 960.195,
+      "duration": 7.995
+    },
+    {
+      "start": 960.24,
+      "end": 964.565,
+      "duration": 4.325
+    },
+    {
+      "start": 964.77,
+      "end": 971.295,
+      "duration": 6.525
+    },
+    {
+      "start": 971.52,
+      "end": 974.085,
+      "duration": 2.565
+    },
+    {
+      "start": 974.3,
+      "end": 983.505,
+      "duration": 9.205
+    },
+    {
+      "start": 983.97,
+      "end": 985.295,
+      "duration": 1.325
+    },
+    {
+      "start": 986.02,
+      "end": 988.145,
+      "duration": 2.125
+    },
+    {
+      "start": 989.64,
+      "end": 992.755,
+      "duration": 3.115
+    },
+    {
+      "start": 994.94,
+      "end": 1002.525,
+      "duration": 7.585
+    },
+    {
+      "start": 1003.02,
+      "end": 1004.475,
+      "duration": 1.455
+    },
+    {
+      "start": 1007.75,
+      "end": 1014.385,
+      "duration": 6.635
+    },
+    {
+      "start": 1022.71,
+      "end": 1023.525,
+      "duration": 0.815
+    },
+    {
+      "start": 1023.95,
+      "end": 1034.735,
+      "duration": 10.785
+    },
+    {
+      "start": 1035.37,
+      "end": 1039.085,
+      "duration": 3.715
+    },
+    {
+      "start": 1039.46,
+      "end": 1044.455,
+      "duration": 4.995
+    },
+    {
+      "start": 1044.75,
+      "end": 1046.205,
+      "duration": 1.455
+    },
+    {
+      "start": 1047.67,
+      "end": 1048.495,
+      "duration": 0.825
+    },
+    {
+      "start": 1049.67,
+      "end": 1050.595,
+      "duration": 0.925
+    },
+    {
+      "start": 1053.28,
+      "end": 1054.875,
+      "duration": 1.595
+    },
+    {
+      "start": 1061.92,
+      "end": 1068.745,
+      "duration": 6.825
+    },
+    {
+      "start": 1069.11,
+      "end": 1073.265,
+      "duration": 4.155
+    },
+    {
+      "start": 1073.72,
+      "end": 1077.175,
+      "duration": 3.455
+    },
+    {
+      "start": 1077.2,
+      "end": 1083.345,
+      "duration": 6.145
+    },
+    {
+      "start": 1083.58,
+      "end": 1084.735,
+      "duration": 1.155
+    },
+    {
+      "start": 1084.87,
+      "end": 1094.315,
+      "duration": 9.445
+    },
+    {
+      "start": 1094.56,
+      "end": 1097.565,
+      "duration": 3.005
+    },
+    {
+      "start": 1098.14,
+      "end": 1099.395,
+      "duration": 1.255
+    },
+    {
+      "start": 1099.5,
+      "end": 1108.315,
+      "duration": 8.815
+    },
+    {
+      "start": 1108.86,
+      "end": 1123.115,
+      "duration": 14.255
+    },
+    {
+      "start": 1123.82,
+      "end": 1128.235,
+      "duration": 4.415
+    },
+    {
+      "start": 1128.75,
+      "end": 1130.485,
+      "duration": 1.735
+    },
+    {
+      "start": 1131.18,
+      "end": 1133.335,
+      "duration": 2.155
+    },
+    {
+      "start": 1133.34,
+      "end": 1139.055,
+      "duration": 5.715
+    },
+    {
+      "start": 1139.25,
+      "end": 1145.775,
+      "duration": 6.525
+    },
+    {
+      "start": 1146.25,
+      "end": 1147.625,
+      "duration": 1.375
+    },
+    {
+      "start": 1147.73,
+      "end": 1148.445,
+      "duration": 0.715
+    },
+    {
+      "start": 1148.48,
+      "end": 1149.0134,
+      "duration": 0.5334
+    }
+  ],
+  "speaker_turns": [
+    {
+      "speaker": "Speaker 1",
+      "start": 0.1,
+      "end": 4.6,
+      "duration": 4.5
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 6.9,
+      "end": 9.0,
+      "duration": 2.1
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 9.0,
+      "end": 10.0,
+      "duration": 1.0
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 10.0,
+      "end": 23.6,
+      "duration": 13.6
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 24.3,
+      "end": 31.9,
+      "duration": 7.6
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 33.9,
+      "end": 36.5,
+      "duration": 2.6
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 36.8,
+      "end": 37.8,
+      "duration": 1.0
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 37.8,
+      "end": 43.0,
+      "duration": 5.2
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 44.7,
+      "end": 46.8,
+      "duration": 2.1
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 48.2,
+      "end": 50.3,
+      "duration": 2.1
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 50.3,
+      "end": 50.8,
+      "duration": 0.5
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 51.2,
+      "end": 52.7,
+      "duration": 1.5
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 54.1,
+      "end": 56.6,
+      "duration": 2.5
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 57.0,
+      "end": 58.1,
+      "duration": 1.1
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 60.0,
+      "end": 61.6,
+      "duration": 1.6
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 62.3,
+      "end": 63.2,
+      "duration": 0.9
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 63.8,
+      "end": 66.4,
+      "duration": 2.6
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 66.8,
+      "end": 68.9,
+      "duration": 2.1
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 70.0,
+      "end": 71.0,
+      "duration": 1.0
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 71.0,
+      "end": 73.1,
+      "duration": 2.1
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 73.5,
+      "end": 76.6,
+      "duration": 3.1
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 76.7,
+      "end": 78.1,
+      "duration": 1.4
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 81.2,
+      "end": 84.2,
+      "duration": 3.0
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 84.8,
+      "end": 86.9,
+      "duration": 2.1
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 86.9,
+      "end": 87.4,
+      "duration": 0.5
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 89.8,
+      "end": 93.9,
+      "duration": 4.1
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 95.6,
+      "end": 98.2,
+      "duration": 2.6
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 98.2,
+      "end": 98.7,
+      "duration": 0.5
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 99.3,
+      "end": 104.4,
+      "duration": 5.1
+    },
+    {
+      "speaker": "Speaker 4",
+      "start": 104.6,
+      "end": 107.2,
+      "duration": 2.6
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 107.2,
+      "end": 113.2,
+      "duration": 6.0
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 113.2,
+      "end": 121.7,
+      "duration": 8.5
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 121.7,
+      "end": 122.2,
+      "duration": 0.5
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 122.2,
+      "end": 122.7,
+      "duration": 0.5
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 125.4,
+      "end": 130.8,
+      "duration": 5.4
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 132.3,
+      "end": 136.3,
+      "duration": 4.0
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 136.3,
+      "end": 139.8,
+      "duration": 3.5
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 139.8,
+      "end": 142.4,
+      "duration": 2.6
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 142.4,
+      "end": 142.8,
+      "duration": 0.4
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 143.3,
+      "end": 144.5,
+      "duration": 1.2
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 145.6,
+      "end": 147.7,
+      "duration": 2.1
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 156.6,
+      "end": 166.7,
+      "duration": 10.1
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 167.5,
+      "end": 171.5,
+      "duration": 4.0
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 172.4,
+      "end": 176.0,
+      "duration": 3.6
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 176.6,
+      "end": 178.1,
+      "duration": 1.5
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 178.5,
+      "end": 180.6,
+      "duration": 2.1
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 181.4,
+      "end": 187.4,
+      "duration": 6.0
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 188.7,
+      "end": 192.8,
+      "duration": 4.1
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 193.4,
+      "end": 196.4,
+      "duration": 3.0
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 196.8,
+      "end": 198.9,
+      "duration": 2.1
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 200.0,
+      "end": 206.1,
+      "duration": 6.1
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 206.8,
+      "end": 214.2,
+      "duration": 7.4
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 217.1,
+      "end": 219.7,
+      "duration": 2.6
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 221.3,
+      "end": 225.4,
+      "duration": 4.1
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 225.9,
+      "end": 226.8,
+      "duration": 0.9
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 227.5,
+      "end": 236.7,
+      "duration": 9.2
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 239.0,
+      "end": 247.1,
+      "duration": 8.1
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 247.7,
+      "end": 248.7,
+      "duration": 1.0
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 250.2,
+      "end": 261.8,
+      "duration": 11.6
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 262.0,
+      "end": 265.1,
+      "duration": 3.1
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 265.1,
+      "end": 266.6,
+      "duration": 1.5
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 267.8,
+      "end": 275.4,
+      "duration": 7.6
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 275.9,
+      "end": 280.6,
+      "duration": 4.7
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 280.6,
+      "end": 281.6,
+      "duration": 1.0
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 281.6,
+      "end": 285.1,
+      "duration": 3.5
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 285.9,
+      "end": 286.9,
+      "duration": 1.0
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 287.8,
+      "end": 289.9,
+      "duration": 2.1
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 289.9,
+      "end": 291.9,
+      "duration": 2.0
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 291.9,
+      "end": 297.4,
+      "duration": 5.5
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 297.4,
+      "end": 299.4,
+      "duration": 2.0
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 299.4,
+      "end": 301.4,
+      "duration": 2.0
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 301.4,
+      "end": 303.9,
+      "duration": 2.5
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 304.6,
+      "end": 309.2,
+      "duration": 4.6
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 309.2,
+      "end": 321.8,
+      "duration": 12.6
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 322.4,
+      "end": 329.7,
+      "duration": 7.3
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 331.0,
+      "end": 334.0,
+      "duration": 3.0
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 335.2,
+      "end": 337.3,
+      "duration": 2.1
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 338.1,
+      "end": 339.0,
+      "duration": 0.9
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 339.3,
+      "end": 341.4,
+      "duration": 2.1
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 341.8,
+      "end": 349.9,
+      "duration": 8.1
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 349.9,
+      "end": 351.4,
+      "duration": 1.5
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 351.4,
+      "end": 357.9,
+      "duration": 6.5
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 359.4,
+      "end": 361.5,
+      "duration": 2.1
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 362.6,
+      "end": 364.7,
+      "duration": 2.1
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 364.7,
+      "end": 366.2,
+      "duration": 1.5
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 366.2,
+      "end": 368.2,
+      "duration": 2.0
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 368.4,
+      "end": 374.4,
+      "duration": 6.0
+    },
+    {
+      "speaker": "Speaker 4",
+      "start": 374.4,
+      "end": 377.0,
+      "duration": 2.6
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 377.0,
+      "end": 377.4,
+      "duration": 0.4
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 377.4,
+      "end": 380.5,
+      "duration": 3.1
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 380.5,
+      "end": 382.0,
+      "duration": 1.5
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 383.3,
+      "end": 388.9,
+      "duration": 5.6
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 388.9,
+      "end": 390.4,
+      "duration": 1.5
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 390.4,
+      "end": 391.9,
+      "duration": 1.5
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 391.9,
+      "end": 394.0,
+      "duration": 2.1
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 394.4,
+      "end": 395.4,
+      "duration": 1.0
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 395.4,
+      "end": 398.5,
+      "duration": 3.1
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 398.5,
+      "end": 398.9,
+      "duration": 0.4
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 399.6,
+      "end": 401.7,
+      "duration": 2.1
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 402.3,
+      "end": 403.3,
+      "duration": 1.0
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 403.3,
+      "end": 409.7,
+      "duration": 6.4
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 409.7,
+      "end": 410.7,
+      "duration": 1.0
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 410.7,
+      "end": 412.2,
+      "duration": 1.5
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 412.7,
+      "end": 415.3,
+      "duration": 2.6
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 415.3,
+      "end": 418.3,
+      "duration": 3.0
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 422.8,
+      "end": 426.5,
+      "duration": 3.7
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 426.5,
+      "end": 427.5,
+      "duration": 1.0
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 427.5,
+      "end": 428.5,
+      "duration": 1.0
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 428.5,
+      "end": 430.5,
+      "duration": 2.0
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 430.5,
+      "end": 435.5,
+      "duration": 5.0
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 436.0,
+      "end": 437.0,
+      "duration": 1.0
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 437.0,
+      "end": 439.7,
+      "duration": 2.7
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 442.2,
+      "end": 443.5,
+      "duration": 1.3
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 443.7,
+      "end": 444.7,
+      "duration": 1.0
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 444.7,
+      "end": 448.8,
+      "duration": 4.1
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 449.9,
+      "end": 456.0,
+      "duration": 6.1
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 456.0,
+      "end": 458.9,
+      "duration": 2.9
+    },
+    {
+      "speaker": "Speaker 4",
+      "start": 459.5,
+      "end": 461.5,
+      "duration": 2.0
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 462.9,
+      "end": 467.4,
+      "duration": 4.5
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 468.8,
+      "end": 470.0,
+      "duration": 1.2
+    },
+    {
+      "speaker": "Speaker 4",
+      "start": 470.7,
+      "end": 477.2,
+      "duration": 6.5
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 479.5,
+      "end": 480.5,
+      "duration": 1.0
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 482.3,
+      "end": 483.8,
+      "duration": 1.5
+    },
+    {
+      "speaker": "Speaker 4",
+      "start": 485.3,
+      "end": 488.8,
+      "duration": 3.5
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 488.8,
+      "end": 491.5,
+      "duration": 2.7
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 493.0,
+      "end": 494.1,
+      "duration": 1.1
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 495.7,
+      "end": 497.3,
+      "duration": 1.6
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 497.3,
+      "end": 499.3,
+      "duration": 2.0
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 500.5,
+      "end": 501.6,
+      "duration": 1.1
+    },
+    {
+      "speaker": "Speaker 4",
+      "start": 502.5,
+      "end": 527.5,
+      "duration": 25.0
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 527.5,
+      "end": 528.5,
+      "duration": 1.0
+    },
+    {
+      "speaker": "Speaker 4",
+      "start": 528.5,
+      "end": 530.5,
+      "duration": 2.0
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 530.7,
+      "end": 531.9,
+      "duration": 1.2
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 532.4,
+      "end": 535.0,
+      "duration": 2.6
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 535.9,
+      "end": 538.0,
+      "duration": 2.1
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 538.9,
+      "end": 539.9,
+      "duration": 1.0
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 539.9,
+      "end": 544.0,
+      "duration": 4.1
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 545.0,
+      "end": 547.1,
+      "duration": 2.1
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 548.9,
+      "end": 562.0,
+      "duration": 13.1
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 562.0,
+      "end": 564.6,
+      "duration": 2.6
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 566.7,
+      "end": 568.8,
+      "duration": 2.1
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 570.6,
+      "end": 571.4,
+      "duration": 0.8
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 574.2,
+      "end": 575.8,
+      "duration": 1.6
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 576.1,
+      "end": 582.3,
+      "duration": 6.2
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 582.3,
+      "end": 583.3,
+      "duration": 1.0
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 583.3,
+      "end": 597.1,
+      "duration": 13.8
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 597.6,
+      "end": 609.2,
+      "duration": 11.6
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 610.7,
+      "end": 613.3,
+      "duration": 2.6
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 613.8,
+      "end": 619.4,
+      "duration": 5.6
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 619.4,
+      "end": 620.9,
+      "duration": 1.5
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 620.9,
+      "end": 625.9,
+      "duration": 5.0
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 625.9,
+      "end": 630.1,
+      "duration": 4.2
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 630.5,
+      "end": 631.4,
+      "duration": 0.9
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 631.8,
+      "end": 634.9,
+      "duration": 3.1
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 634.9,
+      "end": 639.4,
+      "duration": 4.5
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 641.4,
+      "end": 643.5,
+      "duration": 2.1
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 644.9,
+      "end": 647.4,
+      "duration": 2.5
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 648.5,
+      "end": 649.4,
+      "duration": 0.9
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 649.7,
+      "end": 659.2,
+      "duration": 9.5
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 659.2,
+      "end": 661.2,
+      "duration": 2.0
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 662.7,
+      "end": 668.5,
+      "duration": 5.8
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 669.2,
+      "end": 675.3,
+      "duration": 6.1
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 676.7,
+      "end": 683.6,
+      "duration": 6.9
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 684.8,
+      "end": 690.8,
+      "duration": 6.0
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 691.7,
+      "end": 694.3,
+      "duration": 2.6
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 696.6,
+      "end": 703.1,
+      "duration": 6.5
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 703.5,
+      "end": 708.5,
+      "duration": 5.0
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 709.8,
+      "end": 711.8,
+      "duration": 2.0
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 716.1,
+      "end": 719.2,
+      "duration": 3.1
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 719.6,
+      "end": 721.2,
+      "duration": 1.6
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 721.8,
+      "end": 723.4,
+      "duration": 1.6
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 723.9,
+      "end": 739.0,
+      "duration": 15.1
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 739.0,
+      "end": 744.6,
+      "duration": 5.6
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 745.0,
+      "end": 747.1,
+      "duration": 2.1
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 747.5,
+      "end": 750.6,
+      "duration": 3.1
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 750.7,
+      "end": 757.6,
+      "duration": 6.9
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 758.5,
+      "end": 764.6,
+      "duration": 6.1
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 765.6,
+      "end": 772.9,
+      "duration": 7.3
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 776.3,
+      "end": 779.4,
+      "duration": 3.1
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 779.4,
+      "end": 784.4,
+      "duration": 5.0
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 784.4,
+      "end": 784.9,
+      "duration": 0.5
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 786.0,
+      "end": 787.6,
+      "duration": 1.6
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 788.1,
+      "end": 790.2,
+      "duration": 2.1
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 790.2,
+      "end": 790.5,
+      "duration": 0.3
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 791.0,
+      "end": 792.6,
+      "duration": 1.6
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 792.6,
+      "end": 795.1,
+      "duration": 2.5
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 795.7,
+      "end": 797.8,
+      "duration": 2.1
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 798.7,
+      "end": 805.8,
+      "duration": 7.1
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 806.2,
+      "end": 809.5,
+      "duration": 3.3
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 810.4,
+      "end": 813.0,
+      "duration": 2.6
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 813.8,
+      "end": 819.8,
+      "duration": 6.0
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 820.2,
+      "end": 823.8,
+      "duration": 3.6
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 823.8,
+      "end": 824.8,
+      "duration": 1.0
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 824.8,
+      "end": 826.7,
+      "duration": 1.9
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 827.0,
+      "end": 828.1,
+      "duration": 1.1
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 830.4,
+      "end": 833.0,
+      "duration": 2.6
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 834.3,
+      "end": 836.4,
+      "duration": 2.1
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 837.5,
+      "end": 838.6,
+      "duration": 1.1
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 838.6,
+      "end": 841.2,
+      "duration": 2.6
+    },
+    {
+      "speaker": "Speaker 4",
+      "start": 841.2,
+      "end": 852.8,
+      "duration": 11.6
+    },
+    {
+      "speaker": "Speaker 4",
+      "start": 853.5,
+      "end": 872.5,
+      "duration": 19.0
+    },
+    {
+      "speaker": "Speaker 4",
+      "start": 872.9,
+      "end": 875.9,
+      "duration": 3.0
+    },
+    {
+      "speaker": "Speaker 4",
+      "start": 876.3,
+      "end": 878.8,
+      "duration": 2.5
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 878.8,
+      "end": 882.3,
+      "duration": 3.5
+    },
+    {
+      "speaker": "Speaker 4",
+      "start": 882.3,
+      "end": 886.8,
+      "duration": 4.5
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 886.8,
+      "end": 908.9,
+      "duration": 22.1
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 909.3,
+      "end": 917.0,
+      "duration": 7.7
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 918.2,
+      "end": 931.0,
+      "duration": 12.8
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 931.0,
+      "end": 938.5,
+      "duration": 7.5
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 938.5,
+      "end": 939.0,
+      "duration": 0.5
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 939.6,
+      "end": 941.2,
+      "duration": 1.6
+    },
+    {
+      "speaker": "Speaker 4",
+      "start": 941.5,
+      "end": 944.6,
+      "duration": 3.1
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 944.6,
+      "end": 945.1,
+      "duration": 0.5
+    },
+    {
+      "speaker": "Speaker 4",
+      "start": 945.1,
+      "end": 951.8,
+      "duration": 6.7
+    },
+    {
+      "speaker": "Speaker 4",
+      "start": 952.2,
+      "end": 964.3,
+      "duration": 12.1
+    },
+    {
+      "speaker": "Speaker 4",
+      "start": 964.7,
+      "end": 974.1,
+      "duration": 9.4
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 974.3,
+      "end": 983.3,
+      "duration": 9.0
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 983.9,
+      "end": 985.3,
+      "duration": 1.4
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 986.0,
+      "end": 988.1,
+      "duration": 2.1
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 989.6,
+      "end": 992.7,
+      "duration": 3.1
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 994.9,
+      "end": 1000.5,
+      "duration": 5.6
+    },
+    {
+      "speaker": "Speaker 4",
+      "start": 1000.5,
+      "end": 1002.5,
+      "duration": 2.0
+    },
+    {
+      "speaker": "Speaker 4",
+      "start": 1003.0,
+      "end": 1004.5,
+      "duration": 1.5
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 1007.7,
+      "end": 1009.3,
+      "duration": 1.6
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 1009.3,
+      "end": 1011.7,
+      "duration": 2.4
+    },
+    {
+      "speaker": "Speaker 4",
+      "start": 1011.7,
+      "end": 1014.3,
+      "duration": 2.6
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 1022.7,
+      "end": 1026.4,
+      "duration": 3.7
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 1026.4,
+      "end": 1027.0,
+      "duration": 0.6
+    },
+    {
+      "speaker": "Speaker 4",
+      "start": 1027.0,
+      "end": 1027.4,
+      "duration": 0.4
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 1027.4,
+      "end": 1028.5,
+      "duration": 1.1
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 1028.5,
+      "end": 1034.5,
+      "duration": 6.0
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 1035.3,
+      "end": 1037.4,
+      "duration": 2.1
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 1037.4,
+      "end": 1038.9,
+      "duration": 1.5
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 1039.4,
+      "end": 1044.5,
+      "duration": 5.1
+    },
+    {
+      "speaker": "Speaker 4",
+      "start": 1044.7,
+      "end": 1046.3,
+      "duration": 1.6
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 1047.6,
+      "end": 1048.5,
+      "duration": 0.9
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 1049.6,
+      "end": 1050.6,
+      "duration": 1.0
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 1053.2,
+      "end": 1054.8,
+      "duration": 1.6
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 1061.9,
+      "end": 1063.4,
+      "duration": 1.5
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 1063.4,
+      "end": 1068.5,
+      "duration": 5.1
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 1069.1,
+      "end": 1073.2,
+      "duration": 4.1
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 1073.7,
+      "end": 1097.6,
+      "duration": 23.9
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 1098.1,
+      "end": 1099.4,
+      "duration": 1.3
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 1099.5,
+      "end": 1108.0,
+      "duration": 8.5
+    },
+    {
+      "speaker": "Speaker 3",
+      "start": 1108.8,
+      "end": 1114.9,
+      "duration": 6.1
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 1114.9,
+      "end": 1122.9,
+      "duration": 8.0
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 1123.8,
+      "end": 1128.3,
+      "duration": 4.5
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 1128.7,
+      "end": 1130.3,
+      "duration": 1.6
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 1131.1,
+      "end": 1132.7,
+      "duration": 1.6
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 1132.7,
+      "end": 1142.8,
+      "duration": 10.1
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 1142.8,
+      "end": 1145.8,
+      "duration": 3.0
+    },
+    {
+      "speaker": "Speaker 1",
+      "start": 1146.2,
+      "end": 1147.7,
+      "duration": 1.5
+    },
+    {
+      "speaker": "Speaker 2",
+      "start": 1147.7,
+      "end": 1149.0134,
+      "duration": 1.3134
+    }
+  ],
+  "transcript": [
+    {
+      "id": 1,
+      "start": 0.16,
+      "end": 4.545,
+      "speaker": "Speaker 1",
+      "text": "Kick off the meeting? Uh just m no.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 2,
+      "start": 6.92,
+      "end": 14.625,
+      "speaker": "Speaker 2",
+      "text": "That's how much it goes throughout the back of your head. How much it goes throughout the back of your head.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8702
+    },
+    {
+      "id": 3,
+      "start": 14.7,
+      "end": 20.975,
+      "speaker": "Speaker 2",
+      "text": "It's up here. It's both kinda going round and round. It's from your ears.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 4,
+      "start": 21.07,
+      "end": 23.895,
+      "speaker": "Speaker 2",
+      "text": "Mm-hmm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8956
+    },
+    {
+      "id": 5,
+      "start": 24.36,
+      "end": 29.015,
+      "speaker": "Speaker 2",
+      "text": "forward.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 6,
+      "start": 29.14,
+      "end": 30.335,
+      "speaker": "Speaker 2",
+      "text": "Yeah.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 7,
+      "start": 30.4,
+      "end": 32.275,
+      "speaker": "Speaker 2",
+      "text": "Mm-hmm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8
+    },
+    {
+      "id": 8,
+      "start": 33.97,
+      "end": 36.695,
+      "speaker": "Speaker 2",
+      "text": "No.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9284
+    },
+    {
+      "id": 9,
+      "start": 36.87,
+      "end": 40.425,
+      "speaker": "Speaker 2",
+      "text": "You okay? Thanks.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.7384
+    },
+    {
+      "id": 10,
+      "start": 40.46,
+      "end": 42.995,
+      "speaker": "Speaker 2",
+      "text": "Right.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 11,
+      "start": 44.76,
+      "end": 46.715,
+      "speaker": "Speaker 1",
+      "text": "Okay.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 12,
+      "start": 48.26,
+      "end": 50.705,
+      "speaker": "Speaker 1",
+      "text": "Is that okay?",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8344
+    },
+    {
+      "id": 13,
+      "start": 51.2,
+      "end": 52.795,
+      "speaker": "Speaker 2",
+      "text": "Hmm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9404
+    },
+    {
+      "id": 14,
+      "start": 54.13,
+      "end": 56.515,
+      "speaker": "Speaker 2",
+      "text": "Come on. Come on, come on.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 15,
+      "start": 57.08,
+      "end": 58.055,
+      "speaker": "Speaker 2",
+      "text": "Mm-hmm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 16,
+      "start": 60.09,
+      "end": 61.785,
+      "speaker": "Speaker 2",
+      "text": "Mm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8909
+    },
+    {
+      "id": 17,
+      "start": 62.3,
+      "end": 63.185,
+      "speaker": "Speaker 2",
+      "text": "Okay.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 18,
+      "start": 63.89,
+      "end": 66.745,
+      "speaker": "Speaker 2",
+      "text": "Alright.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8792
+    },
+    {
+      "id": 19,
+      "start": 66.84,
+      "end": 68.845,
+      "speaker": "Speaker 2",
+      "text": "Okay.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 20,
+      "start": 70.09,
+      "end": 73.205,
+      "speaker": "Speaker 1",
+      "text": "Right, so",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.6742
+    },
+    {
+      "id": 21,
+      "start": 73.57,
+      "end": 76.675,
+      "speaker": "Speaker 1",
+      "text": "Start of the first meeting? Mm-hmm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9758
+    },
+    {
+      "id": 22,
+      "start": 76.73,
+      "end": 78.035,
+      "speaker": "Speaker 2",
+      "text": "Mm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 23,
+      "start": 81.22,
+      "end": 84.185,
+      "speaker": "Speaker 1",
+      "text": "Right, so agenda of the first meeting.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 24,
+      "start": 84.81,
+      "end": 87.585,
+      "speaker": "Speaker 1",
+      "text": "Where we uh",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.7532
+    },
+    {
+      "id": 25,
+      "start": 89.89,
+      "end": 94.035,
+      "speaker": "Speaker 1",
+      "text": "We have twenty five minutes for this meeting. We uh",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9674
+    },
+    {
+      "id": 26,
+      "start": 95.66,
+      "end": 98.725,
+      "speaker": "Speaker 1",
+      "text": "Or to get acquainted.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8287
+    },
+    {
+      "id": 27,
+      "start": 99.37,
+      "end": 104.345,
+      "speaker": "Speaker 1",
+      "text": "So, does everyone want to say who they are? Well that's yeah, sensible.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 28,
+      "start": 104.62,
+      "end": 108.0585,
+      "speaker": "Speaker 4",
+      "text": "I'm Robin, I'm the Marketing Manager.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.7503
+    },
+    {
+      "id": 29,
+      "start": 108.0585,
+      "end": 112.1476,
+      "speaker": "Speaker 3",
+      "text": "I'm Louisa, I'm the User Interface Designer.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 30,
+      "start": 112.1476,
+      "end": 122.835,
+      "speaker": "Speaker 1",
+      "text": "I'm Nick, I'm the Industrial Designer. And I'm Anastar, and I'm the Project Leader. Alright, okay, so two training. Um",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8421
+    },
+    {
+      "id": 31,
+      "start": 125.48,
+      "end": 127.215,
+      "speaker": "Speaker 1",
+      "text": "and project plan.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 32,
+      "start": 127.25,
+      "end": 130.865,
+      "speaker": "Speaker 1",
+      "text": "So does anyone have any uh thoughts?",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.982
+    },
+    {
+      "id": 33,
+      "start": 132.34,
+      "end": 136.2603,
+      "speaker": "Speaker 1",
+      "text": "As to the tool training that uh is required? Tool training.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 34,
+      "start": 136.2603,
+      "end": 139.775,
+      "speaker": "Speaker 3",
+      "text": "I'm not exactly sure what you mean by tool training.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9887
+    },
+    {
+      "id": 35,
+      "start": 139.85,
+      "end": 142.795,
+      "speaker": "Speaker 1",
+      "text": "What am I? Fum being a",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8659
+    },
+    {
+      "id": 36,
+      "start": 143.32,
+      "end": 144.415,
+      "speaker": "Speaker 2",
+      "text": "Mm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 37,
+      "start": 145.69,
+      "end": 147.755,
+      "speaker": "Speaker 1",
+      "text": "Oh, I see, so we shouldn't really be",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9734
+    },
+    {
+      "id": 38,
+      "start": 156.65,
+      "end": 158.445,
+      "speaker": "Speaker 1",
+      "text": "Alright, okay, so",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 39,
+      "start": 158.55,
+      "end": 161.245,
+      "speaker": "Speaker 1",
+      "text": "So we have the project team, which is to um",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 40,
+      "start": 161.49,
+      "end": 165.045,
+      "speaker": "Speaker 1",
+      "text": "basily to come up with a new remote control device.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 41,
+      "start": 165.15,
+      "end": 166.765,
+      "speaker": "Speaker 1",
+      "text": "Uh.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9598
+    },
+    {
+      "id": 42,
+      "start": 167.6,
+      "end": 171.495,
+      "speaker": "Speaker 1",
+      "text": "We have uh starting base was the original.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 43,
+      "start": 172.42,
+      "end": 175.995,
+      "speaker": "Speaker 1",
+      "text": "Which has been in existence now for a period of time.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 44,
+      "start": 176.61,
+      "end": 178.055,
+      "speaker": "Speaker 1",
+      "text": "And uh",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 45,
+      "start": 178.58,
+      "end": 180.635,
+      "speaker": "Speaker 1",
+      "text": "our idea is to uh",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.983
+    },
+    {
+      "id": 46,
+      "start": 181.49,
+      "end": 185.805,
+      "speaker": "Speaker 1",
+      "text": "to make the new remote control device uh more user-friendly than the previous one.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 47,
+      "start": 185.89,
+      "end": 187.465,
+      "speaker": "Speaker 1",
+      "text": "And to",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9587
+    },
+    {
+      "id": 48,
+      "start": 188.78,
+      "end": 193.105,
+      "speaker": "Speaker 1",
+      "text": "to be trendy or to be with it and therefore to uh",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9295
+    },
+    {
+      "id": 49,
+      "start": 193.4,
+      "end": 196.565,
+      "speaker": "Speaker 1",
+      "text": "to get a bigger market share and bigger audience. Mm-hmm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9479
+    },
+    {
+      "id": 50,
+      "start": 196.87,
+      "end": 199.125,
+      "speaker": "Speaker 1",
+      "text": "So um",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9002
+    },
+    {
+      "id": 51,
+      "start": 200.04,
+      "end": 206.325,
+      "speaker": "Speaker 1",
+      "text": "the method of doing this is uh split up, as you can see into uh",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9642
+    },
+    {
+      "id": 52,
+      "start": 206.84,
+      "end": 212.435,
+      "speaker": "Speaker 1",
+      "text": "the functional design, the conceptual design and the detailed design.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 53,
+      "start": 212.63,
+      "end": 214.365,
+      "speaker": "Speaker 1",
+      "text": "So um",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9049
+    },
+    {
+      "id": 54,
+      "start": 217.18,
+      "end": 220.045,
+      "speaker": "Speaker 1",
+      "text": "And each of these uh phases will uh",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8796
+    },
+    {
+      "id": 55,
+      "start": 221.31,
+      "end": 225.535,
+      "speaker": "Speaker 1",
+      "text": "you could say be handing over to yourselves, the designers of this uh",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.968
+    },
+    {
+      "id": 56,
+      "start": 225.99,
+      "end": 226.715,
+      "speaker": "Speaker 2",
+      "text": "Mm-hmm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 57,
+      "start": 227.54,
+      "end": 228.455,
+      "speaker": "Speaker 1",
+      "text": "This device?",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 58,
+      "start": 228.5,
+      "end": 231.515,
+      "speaker": "Speaker 1",
+      "text": "And uh having uh meetings.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 59,
+      "start": 231.72,
+      "end": 236.695,
+      "speaker": "Speaker 1",
+      "text": "So that we can uh during the course of today um come up with uh",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 60,
+      "start": 239.06,
+      "end": 247.135,
+      "speaker": "Speaker 1",
+      "text": "a better better en s implement than we had before, and therefore um have a successful uh conclusion to the D.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9957
+    },
+    {
+      "id": 61,
+      "start": 247.72,
+      "end": 248.645,
+      "speaker": "Speaker 1",
+      "text": "Um",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 62,
+      "start": 250.2,
+      "end": 251.105,
+      "speaker": "Speaker 1",
+      "text": "And",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 63,
+      "start": 251.48,
+      "end": 253.865,
+      "speaker": "Speaker 1",
+      "text": "You'll be doing uh various designs.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 64,
+      "start": 253.98,
+      "end": 255.515,
+      "speaker": "Speaker 1",
+      "text": "Uh throaty",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 65,
+      "start": 255.53,
+      "end": 259.035,
+      "speaker": "Speaker 1",
+      "text": "Okay. To meet this end. So we've got tool chain",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 66,
+      "start": 259.21,
+      "end": 261.825,
+      "speaker": "Speaker 1",
+      "text": "Try out whiteboard.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9904
+    },
+    {
+      "id": 67,
+      "start": 262.08,
+      "end": 264.5175,
+      "speaker": "Speaker 2",
+      "text": "So,",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 68,
+      "start": 264.5175,
+      "end": 266.955,
+      "speaker": "Speaker 1",
+      "text": "uh,",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.6154
+    },
+    {
+      "id": 69,
+      "start": 267.81,
+      "end": 275.655,
+      "speaker": "Speaker 1",
+      "text": "Right, so basically everyone's to uh supposedly uh draw their favourite animal. Over on the whiteboard over there, I guess this is uh",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9675
+    },
+    {
+      "id": 70,
+      "start": 275.96,
+      "end": 277.445,
+      "speaker": "Speaker 1",
+      "text": "to make sure the whiteboard works.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 71,
+      "start": 277.56,
+      "end": 285.385,
+      "speaker": "Speaker 1",
+      "text": "So uh I don't know who wishes to go first. Who wish to go? I haven't first bash yet uh whatever.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8358
+    },
+    {
+      "id": 72,
+      "start": 285.96,
+      "end": 286.865,
+      "speaker": "Speaker 3",
+      "text": "Um.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 73,
+      "start": 287.81,
+      "end": 289.9821,
+      "speaker": "Speaker 2",
+      "text": "Ah. Uh. Good ever got puppets today?",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9622
+    },
+    {
+      "id": 74,
+      "start": 289.9821,
+      "end": 290.8126,
+      "speaker": "Speaker 3",
+      "text": "My functions.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 75,
+      "start": 290.8126,
+      "end": 296.3705,
+      "speaker": "Speaker 1",
+      "text": "And now you're you're you're move out from the microphone and the camera. I take a that.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8043
+    },
+    {
+      "id": 76,
+      "start": 296.3705,
+      "end": 299.3092,
+      "speaker": "Speaker 3",
+      "text": "What's going to do us right now, do you think?",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.6497
+    },
+    {
+      "id": 77,
+      "start": 299.3092,
+      "end": 301.2257,
+      "speaker": "Speaker 1",
+      "text": "Or. I would m I would guess so.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9526
+    },
+    {
+      "id": 78,
+      "start": 301.2257,
+      "end": 303.845,
+      "speaker": "Speaker 3",
+      "text": "Or you've you've lost uh your microphone.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9335
+    },
+    {
+      "id": 79,
+      "start": 304.61,
+      "end": 304.946,
+      "speaker": "Speaker 1",
+      "text": "Mm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 80,
+      "start": 304.946,
+      "end": 313.795,
+      "speaker": "Speaker 2",
+      "text": "Technical problems, I mean, you designers are meant to come up with things, so.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.5193
+    },
+    {
+      "id": 81,
+      "start": 313.98,
+      "end": 316.195,
+      "speaker": "Speaker 2",
+      "text": "Mm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 82,
+      "start": 316.25,
+      "end": 318.035,
+      "speaker": "Speaker 2",
+      "text": "Mm-hmm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 83,
+      "start": 318.28,
+      "end": 322.045,
+      "speaker": "Speaker 2",
+      "text": "Mm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9349
+    },
+    {
+      "id": 84,
+      "start": 322.47,
+      "end": 323.595,
+      "speaker": "Speaker 3",
+      "text": "Okay.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 85,
+      "start": 323.72,
+      "end": 327.575,
+      "speaker": "Speaker 3",
+      "text": "I think that I would have to see that my favourite animal",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 86,
+      "start": 327.58,
+      "end": 328.335,
+      "speaker": "Speaker 3",
+      "text": "is",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 87,
+      "start": 328.41,
+      "end": 329.615,
+      "speaker": "Speaker 3",
+      "text": "The cat.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 88,
+      "start": 331.0,
+      "end": 334.015,
+      "speaker": "Speaker 2",
+      "text": "Oh.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.995
+    },
+    {
+      "id": 89,
+      "start": 335.28,
+      "end": 337.215,
+      "speaker": "Speaker 3",
+      "text": "A little smiley cat there.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 90,
+      "start": 338.19,
+      "end": 338.945,
+      "speaker": "Speaker 2",
+      "text": "Mm-hmm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 91,
+      "start": 339.31,
+      "end": 341.585,
+      "speaker": "Speaker 3",
+      "text": "Um and this would be",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9187
+    },
+    {
+      "id": 92,
+      "start": 341.88,
+      "end": 358.175,
+      "speaker": "Speaker 3",
+      "text": "because they're very independent, uh they're very intelligent, compared to dogs maybe, um and they can be very very affectionate, some people don't think so, but I know very affectionate cats, um.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8911
+    },
+    {
+      "id": 93,
+      "start": 359.46,
+      "end": 361.785,
+      "speaker": "Speaker 3",
+      "text": "Um and they can look after themselves.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8774
+    },
+    {
+      "id": 94,
+      "start": 362.61,
+      "end": 364.8066,
+      "speaker": "Speaker 2",
+      "text": "Right. Next. Uh yeah.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9515
+    },
+    {
+      "id": 95,
+      "start": 364.8066,
+      "end": 368.275,
+      "speaker": "Speaker 3",
+      "text": "Shall I rub that out actually?",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.5766
+    },
+    {
+      "id": 96,
+      "start": 368.42,
+      "end": 373.8132,
+      "speaker": "Speaker 1",
+      "text": "Well I don't see is there's any need to, there's plenty of space. I mean whatever.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 97,
+      "start": 373.8132,
+      "end": 376.0105,
+      "speaker": "Speaker 4",
+      "text": "Have a home in that tree. Exactly.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.733
+    },
+    {
+      "id": 98,
+      "start": 376.0105,
+      "end": 380.405,
+      "speaker": "Speaker 3",
+      "text": "Shall I see if I can get the cost right, just tangling everything.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.6838
+    },
+    {
+      "id": 99,
+      "start": 380.45,
+      "end": 381.965,
+      "speaker": "Speaker 2",
+      "text": "Ah.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.967
+    },
+    {
+      "id": 100,
+      "start": 383.36,
+      "end": 390.2578,
+      "speaker": "Speaker 1",
+      "text": "'Cause we've had more time to prevail over this side, so we've all stuck our bits and pieces in our pockets.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8032
+    },
+    {
+      "id": 101,
+      "start": 390.2578,
+      "end": 391.805,
+      "speaker": "Speaker 2",
+      "text": "I didn't think about it.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9081
+    },
+    {
+      "id": 102,
+      "start": 391.93,
+      "end": 394.285,
+      "speaker": "Speaker 3",
+      "text": "Mm-hmm. Okay um.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.879
+    },
+    {
+      "id": 103,
+      "start": 394.43,
+      "end": 398.845,
+      "speaker": "Speaker 3",
+      "text": "The three pens are underneath.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.7022
+    },
+    {
+      "id": 104,
+      "start": 399.68,
+      "end": 401.765,
+      "speaker": "Speaker 3",
+      "text": "Okay um.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9688
+    },
+    {
+      "id": 105,
+      "start": 402.37,
+      "end": 403.4688,
+      "speaker": "Speaker 2",
+      "text": "Phew.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8464
+    },
+    {
+      "id": 106,
+      "start": 403.4688,
+      "end": 406.985,
+      "speaker": "Speaker 3",
+      "text": "I'm gonna go for",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 107,
+      "start": 407.19,
+      "end": 412.175,
+      "speaker": "Speaker 3",
+      "text": "The bear, which I'm gonna be able to draw very well. But I'll have a bash of it.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.7994
+    },
+    {
+      "id": 108,
+      "start": 412.74,
+      "end": 414.6672,
+      "speaker": "Speaker 1",
+      "text": "You get marks",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 109,
+      "start": 414.6672,
+      "end": 418.225,
+      "speaker": "Speaker 2",
+      "text": "for artistic impression.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8221
+    },
+    {
+      "id": 110,
+      "start": 422.81,
+      "end": 424.915,
+      "speaker": "Speaker 3",
+      "text": "Oop oop kinda lost it there.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 111,
+      "start": 424.95,
+      "end": 428.113,
+      "speaker": "Speaker 3",
+      "text": "Yeah, that looks not like a bit.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.6838
+    },
+    {
+      "id": 112,
+      "start": 428.113,
+      "end": 431.3748,
+      "speaker": "Speaker 1",
+      "text": "Um so you're just doing the face.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.6132
+    },
+    {
+      "id": 113,
+      "start": 431.3748,
+      "end": 435.625,
+      "speaker": "Speaker 3",
+      "text": "They'll go for a a small small bear button.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9706
+    },
+    {
+      "id": 114,
+      "start": 436.01,
+      "end": 438.785,
+      "speaker": "Speaker 2",
+      "text": "Shh.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.6432
+    },
+    {
+      "id": 115,
+      "start": 438.8,
+      "end": 439.685,
+      "speaker": "Speaker 2",
+      "text": "Uh-huh.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 116,
+      "start": 442.23,
+      "end": 443.485,
+      "speaker": "Speaker 3",
+      "text": "Um.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 117,
+      "start": 443.76,
+      "end": 444.223,
+      "speaker": "Speaker 2",
+      "text": "Right.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 118,
+      "start": 444.223,
+      "end": 449.085,
+      "speaker": "Speaker 3",
+      "text": "And I like my animal that looks nothing like a bear, because um",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8433
+    },
+    {
+      "id": 119,
+      "start": 449.95,
+      "end": 455.2654,
+      "speaker": "Speaker 3",
+      "text": "As no, maybe'cause they're so many cartoon characters made up out of the bear,",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 120,
+      "start": 455.2654,
+      "end": 458.855,
+      "speaker": "Speaker 2",
+      "text": "like the jungle blue characters and stuff like that.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.7954
+    },
+    {
+      "id": 121,
+      "start": 459.5,
+      "end": 461.705,
+      "speaker": "Speaker 4",
+      "text": "Right.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.907
+    },
+    {
+      "id": 122,
+      "start": 462.93,
+      "end": 465.355,
+      "speaker": "Speaker 2",
+      "text": "Mm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 123,
+      "start": 465.47,
+      "end": 467.365,
+      "speaker": "Speaker 2",
+      "text": "Mm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 124,
+      "start": 468.8,
+      "end": 469.995,
+      "speaker": "Speaker 2",
+      "text": "Mm-hmm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 125,
+      "start": 470.7,
+      "end": 477.395,
+      "speaker": "Speaker 4",
+      "text": "Hello, um I'm gonna go for the dog. I'm gonna draw one badly as well. Um",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9709
+    },
+    {
+      "id": 126,
+      "start": 479.55,
+      "end": 480.475,
+      "speaker": "Speaker 2",
+      "text": "Mm-hmm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 127,
+      "start": 482.3,
+      "end": 484.175,
+      "speaker": "Speaker 2",
+      "text": "Mm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8
+    },
+    {
+      "id": 128,
+      "start": 485.38,
+      "end": 488.765,
+      "speaker": "Speaker 4",
+      "text": "This is looks like it's going to be a tax and or something.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 129,
+      "start": 488.82,
+      "end": 490.075,
+      "speaker": "Speaker 2",
+      "text": "Mm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 130,
+      "start": 490.47,
+      "end": 491.405,
+      "speaker": "Speaker 2",
+      "text": "Mm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 131,
+      "start": 493.07,
+      "end": 494.015,
+      "speaker": "Speaker 2",
+      "text": "Mm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 132,
+      "start": 495.71,
+      "end": 499.425,
+      "speaker": "Speaker 2",
+      "text": "That's quite good.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.5384
+    },
+    {
+      "id": 133,
+      "start": 500.5,
+      "end": 501.535,
+      "speaker": "Speaker 2",
+      "text": "Mm-hmm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 134,
+      "start": 502.52,
+      "end": 507.535,
+      "speaker": "Speaker 4",
+      "text": "Right, there's my dog. Um I like dogs because they're very loyal.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 135,
+      "start": 507.83,
+      "end": 511.505,
+      "speaker": "Speaker 4",
+      "text": "And they're always happy, so whenever whenever you're feeling sort of a bit",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 136,
+      "start": 512.3253,
+      "end": 516.845,
+      "speaker": "Speaker 4",
+      "text": "down or tired. They're always coming up and they're always uh quite excited.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 137,
+      "start": 516.86,
+      "end": 520.155,
+      "speaker": "Speaker 4",
+      "text": "So um you can always have a lot of fun with the dog.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 138,
+      "start": 520.21,
+      "end": 525.105,
+      "speaker": "Speaker 4",
+      "text": "And they're also good for exercise as well, you can sort of get out and they they sort of never get tired and",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 139,
+      "start": 525.44,
+      "end": 530.745,
+      "speaker": "Speaker 4",
+      "text": "And when they're tired they're quite cute as well, so. Okay, that's why I like books.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.7653
+    },
+    {
+      "id": 140,
+      "start": 530.76,
+      "end": 531.875,
+      "speaker": "Speaker 2",
+      "text": "Mm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 141,
+      "start": 532.43,
+      "end": 534.985,
+      "speaker": "Speaker 2",
+      "text": "Mm mm mm mm mm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 142,
+      "start": 535.93,
+      "end": 537.965,
+      "speaker": "Speaker 1",
+      "text": "Right um.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 143,
+      "start": 538.98,
+      "end": 539.3827,
+      "speaker": "Speaker 2",
+      "text": "Well,",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 144,
+      "start": 539.3827,
+      "end": 544.215,
+      "speaker": "Speaker 1",
+      "text": "I've not actually had too many pets uh over my uh time'cause",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8485
+    },
+    {
+      "id": 145,
+      "start": 545.04,
+      "end": 547.005,
+      "speaker": "Speaker 1",
+      "text": "To be honest with you uh",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 146,
+      "start": 548.95,
+      "end": 563.355,
+      "speaker": "Speaker 1",
+      "text": "Well, right um, not too keen on them anyway, not to worry, so what my daughters have got at the moment is they've got uh a few fish and so hopefully um won't prove too difficult to draw. Uh mm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm-hmm",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9059
+    },
+    {
+      "id": 147,
+      "start": 563.62,
+      "end": 564.575,
+      "speaker": "Speaker 2",
+      "text": "Mm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 148,
+      "start": 566.74,
+      "end": 568.955,
+      "speaker": "Speaker 2",
+      "text": "Mm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.93
+    },
+    {
+      "id": 149,
+      "start": 570.66,
+      "end": 571.395,
+      "speaker": "Speaker 2",
+      "text": "Mm-hmm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 150,
+      "start": 574.21,
+      "end": 575.915,
+      "speaker": "Speaker 2",
+      "text": "Mm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9326
+    },
+    {
+      "id": 151,
+      "start": 576.18,
+      "end": 580.575,
+      "speaker": "Speaker 1",
+      "text": "As you can see that my uh just artistic work is useless as well.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 152,
+      "start": 580.75,
+      "end": 584.695,
+      "speaker": "Speaker 1",
+      "text": "Anyway um and uh",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.7465
+    },
+    {
+      "id": 153,
+      "start": 584.92,
+      "end": 588.995,
+      "speaker": "Speaker 1",
+      "text": "One of the best uh things about fish is that they don't really take uh",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 154,
+      "start": 589.4,
+      "end": 590.465,
+      "speaker": "Speaker 1",
+      "text": "Too much.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 155,
+      "start": 590.53,
+      "end": 591.785,
+      "speaker": "Speaker 1",
+      "text": "looking after.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 156,
+      "start": 591.83,
+      "end": 595.985,
+      "speaker": "Speaker 1",
+      "text": "Because uh with most of the animals, if you're gonna win holiday or whatever,",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 157,
+      "start": 596.1,
+      "end": 597.065,
+      "speaker": "Speaker 1",
+      "text": "You've got a",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 158,
+      "start": 597.64,
+      "end": 609.215,
+      "speaker": "Speaker 1",
+      "text": "spend money or get a friend or whatever to look after them for you. Whereas if you got fish, you just gotta put the food in a a dripper feed, which feeds them over the uh couple of weeks that you're away and uh",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9987
+    },
+    {
+      "id": 159,
+      "start": 610.73,
+      "end": 613.365,
+      "speaker": "Speaker 1",
+      "text": "change the water every couple of months and",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9753
+    },
+    {
+      "id": 160,
+      "start": 613.81,
+      "end": 628.095,
+      "speaker": "Speaker 1",
+      "text": "buying a few plants so other than the fact they keep dying, uh fish or uh are not or are are reasonable pets in that uh they are low-maintenance.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.7413
+    },
+    {
+      "id": 161,
+      "start": 628.1,
+      "end": 630.375,
+      "speaker": "Speaker 2",
+      "text": "Great. Mm. Right.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8791
+    },
+    {
+      "id": 162,
+      "start": 630.55,
+      "end": 631.345,
+      "speaker": "Speaker 2",
+      "text": "Mm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 163,
+      "start": 631.83,
+      "end": 632.845,
+      "speaker": "Speaker 2",
+      "text": "Mm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 164,
+      "start": 632.86,
+      "end": 633.6039,
+      "speaker": "Speaker 2",
+      "text": "Okay.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 165,
+      "start": 633.6039,
+      "end": 639.555,
+      "speaker": "Speaker 1",
+      "text": "Uh we're still on with us. Right, okay. So",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.7562
+    },
+    {
+      "id": 166,
+      "start": 641.47,
+      "end": 643.545,
+      "speaker": "Speaker 1",
+      "text": "work has been done on uh",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9783
+    },
+    {
+      "id": 167,
+      "start": 644.93,
+      "end": 647.395,
+      "speaker": "Speaker 1",
+      "text": "this uh project whereby um",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 168,
+      "start": 648.5,
+      "end": 649.375,
+      "speaker": "Speaker 2",
+      "text": "Mm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 169,
+      "start": 649.7,
+      "end": 654.325,
+      "speaker": "Speaker 1",
+      "text": "Twenty five Euros is uh the uh expected uh",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 170,
+      "start": 654.46,
+      "end": 655.585,
+      "speaker": "Speaker 1",
+      "text": "Sound price.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 171,
+      "start": 655.62,
+      "end": 658.1485,
+      "speaker": "Speaker 1",
+      "text": "That information has come",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 172,
+      "start": 658.1485,
+      "end": 661.385,
+      "speaker": "Speaker 2",
+      "text": "from our Marketing Manager here.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.618
+    },
+    {
+      "id": 173,
+      "start": 662.7,
+      "end": 666.335,
+      "speaker": "Speaker 1",
+      "text": "So we're looking to sell internationally, not just in Europe.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 174,
+      "start": 666.41,
+      "end": 668.725,
+      "speaker": "Speaker 1",
+      "text": "We're looking at um",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9028
+    },
+    {
+      "id": 175,
+      "start": 669.28,
+      "end": 675.335,
+      "speaker": "Speaker 1",
+      "text": "Having your production costs limited to uh twelve and a half udle per unit",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9942
+    },
+    {
+      "id": 176,
+      "start": 676.73,
+      "end": 679.845,
+      "speaker": "Speaker 1",
+      "text": "And therefore making a profit margin.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 177,
+      "start": 680.04,
+      "end": 683.865,
+      "speaker": "Speaker 1",
+      "text": "of uh well not actually a profit margin, it's uh",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9307
+    },
+    {
+      "id": 178,
+      "start": 684.82,
+      "end": 690.745,
+      "speaker": "Speaker 1",
+      "text": "Because obviously you're gonna have overheads and various other costs to uh take uh from uh",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 179,
+      "start": 691.79,
+      "end": 694.345,
+      "speaker": "Speaker 1",
+      "text": "From that to give you your profit margin per unit.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9824
+    },
+    {
+      "id": 180,
+      "start": 696.69,
+      "end": 700.855,
+      "speaker": "Speaker 1",
+      "text": "And so depending what the uh the overhead uh costs are.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 181,
+      "start": 701.01,
+      "end": 703.335,
+      "speaker": "Speaker 1",
+      "text": "will determine uh",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8989
+    },
+    {
+      "id": 182,
+      "start": 703.5,
+      "end": 708.835,
+      "speaker": "Speaker 1",
+      "text": "how many units were uh looking to sell or projecting to sell at this point in time.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9372
+    },
+    {
+      "id": 183,
+      "start": 709.8,
+      "end": 711.845,
+      "speaker": "Speaker 1",
+      "text": "So um",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.978
+    },
+    {
+      "id": 184,
+      "start": 716.17,
+      "end": 719.375,
+      "speaker": "Speaker 1",
+      "text": "experience with remote control, first ideas.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9454
+    },
+    {
+      "id": 185,
+      "start": 719.63,
+      "end": 721.475,
+      "speaker": "Speaker 1",
+      "text": "New remote. So",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8509
+    },
+    {
+      "id": 186,
+      "start": 721.82,
+      "end": 723.445,
+      "speaker": "Speaker 1",
+      "text": "I guess we're",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9723
+    },
+    {
+      "id": 187,
+      "start": 723.97,
+      "end": 726.045,
+      "speaker": "Speaker 1",
+      "text": "looking at um",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 188,
+      "start": 726.13,
+      "end": 731.065,
+      "speaker": "Speaker 1",
+      "text": "Have any discussion at this point in time to help y you um",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 189,
+      "start": 731.45,
+      "end": 740.194,
+      "speaker": "Speaker 1",
+      "text": "folks design our our new m model as it were. So uh any any thoughts?",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8635
+    },
+    {
+      "id": 190,
+      "start": 740.194,
+      "end": 740.455,
+      "speaker": "Speaker 3",
+      "text": "Um",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 191,
+      "start": 740.58,
+      "end": 744.725,
+      "speaker": "Speaker 3",
+      "text": "Uh maybe if I'm with some remote controls, the buttons are a little small, they're quite hard to press.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9698
+    },
+    {
+      "id": 192,
+      "start": 745.04,
+      "end": 747.345,
+      "speaker": "Speaker 3",
+      "text": "So maybe we can look something with a",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8937
+    },
+    {
+      "id": 193,
+      "start": 747.58,
+      "end": 750.715,
+      "speaker": "Speaker 3",
+      "text": "Easy to press, buttons. As I as the main function.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9633
+    },
+    {
+      "id": 194,
+      "start": 750.75,
+      "end": 752.835,
+      "speaker": "Speaker 1",
+      "text": "Okay, so",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 195,
+      "start": 753.01,
+      "end": 757.635,
+      "speaker": "Speaker 1",
+      "text": "So basically we're looking for some um we're looking for a device.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9924
+    },
+    {
+      "id": 196,
+      "start": 758.59,
+      "end": 764.605,
+      "speaker": "Speaker 1",
+      "text": "That is um robust and um",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9992
+    },
+    {
+      "id": 197,
+      "start": 765.61,
+      "end": 767.405,
+      "speaker": "Speaker 1",
+      "text": "And therefore uh",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 198,
+      "start": 767.55,
+      "end": 771.535,
+      "speaker": "Speaker 1",
+      "text": "won't get damaged too easily. Um we're looking for",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 199,
+      "start": 771.72,
+      "end": 772.845,
+      "speaker": "Speaker 1",
+      "text": "a device.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 200,
+      "start": 776.31,
+      "end": 780.8021,
+      "speaker": "Speaker 1",
+      "text": "That is uh what was the other things you said there?",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.6879
+    },
+    {
+      "id": 201,
+      "start": 780.8021,
+      "end": 785.035,
+      "speaker": "Speaker 3",
+      "text": "Um sort of easy to use. Easy to use. Uh accessible.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.85
+    },
+    {
+      "id": 202,
+      "start": 786.03,
+      "end": 787.645,
+      "speaker": "Speaker 3",
+      "text": "This is easy to use and see.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9721
+    },
+    {
+      "id": 203,
+      "start": 788.11,
+      "end": 790.495,
+      "speaker": "Speaker 1",
+      "text": "And C. Okay.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8763
+    },
+    {
+      "id": 204,
+      "start": 791.06,
+      "end": 795.335,
+      "speaker": "Speaker 3",
+      "text": "Uh.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.5848
+    },
+    {
+      "id": 205,
+      "start": 795.74,
+      "end": 798.075,
+      "speaker": "Speaker 3",
+      "text": "Because a lot of them",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8822
+    },
+    {
+      "id": 206,
+      "start": 798.76,
+      "end": 806.095,
+      "speaker": "Speaker 3",
+      "text": "systems are kinda T-V, video combined now, or T-V, D-V-D combined. Mm-hmm. And one of the most annoying things is having like five remotes in a house.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9598
+    },
+    {
+      "id": 207,
+      "start": 806.25,
+      "end": 807.695,
+      "speaker": "Speaker 3",
+      "text": "So if you've got a combined system",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 208,
+      "start": 807.99,
+      "end": 809.705,
+      "speaker": "Speaker 3",
+      "text": "It could be a combined reward.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8805
+    },
+    {
+      "id": 209,
+      "start": 810.42,
+      "end": 813.005,
+      "speaker": "Speaker 3",
+      "text": "Mm. Or is it just the television that we're supposed to be doing?",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9981
+    },
+    {
+      "id": 210,
+      "start": 813.89,
+      "end": 819.785,
+      "speaker": "Speaker 1",
+      "text": "Oh well um we still get back to you on that but it seems to me sensible'cause as you rightly said",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 211,
+      "start": 820.22,
+      "end": 826.685,
+      "speaker": "Speaker 1",
+      "text": "There's nothing more annoying than having three or four devices listed about the uh yeah about the room and uh",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8453
+    },
+    {
+      "id": 212,
+      "start": 827.02,
+      "end": 828.095,
+      "speaker": "Speaker 2",
+      "text": "Mm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 213,
+      "start": 830.49,
+      "end": 832.945,
+      "speaker": "Speaker 1",
+      "text": "So a device for",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 214,
+      "start": 834.38,
+      "end": 836.535,
+      "speaker": "Speaker 1",
+      "text": "For all remotes.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9374
+    },
+    {
+      "id": 215,
+      "start": 837.53,
+      "end": 838.505,
+      "speaker": "Speaker 2",
+      "text": "Mm-hmm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 216,
+      "start": 838.64,
+      "end": 841.276,
+      "speaker": "Speaker 3",
+      "text": "So it's one that I'll tell you again. Okay. Yeah.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9712
+    },
+    {
+      "id": 217,
+      "start": 841.276,
+      "end": 851.035,
+      "speaker": "Speaker 4",
+      "text": "Um one of the things um we found from the market research is that people have to get confused by the number of buttons on them as well'cause there's quite often lots and lots",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 218,
+      "start": 851.24,
+      "end": 852.755,
+      "speaker": "Speaker 4",
+      "text": "And um",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 219,
+      "start": 853.55,
+      "end": 854.745,
+      "speaker": "Speaker 4",
+      "text": "Sometimes",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 220,
+      "start": 854.8,
+      "end": 859.385,
+      "speaker": "Speaker 4",
+      "text": "uh they'd sort of remote controls defeat their own purpose, because",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 221,
+      "start": 859.43,
+      "end": 869.385,
+      "speaker": "Speaker 4",
+      "text": "you're sat in the chair and the remote is somewhere else in the room, so whereas in the past you'd have to get up to change the channel, now you have to get up to sorta pick up the remote, so",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 222,
+      "start": 869.5,
+      "end": 872.535,
+      "speaker": "Speaker 4",
+      "text": "So I don't we need to sort of maybe think about how",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9885
+    },
+    {
+      "id": 223,
+      "start": 872.9,
+      "end": 876.015,
+      "speaker": "Speaker 4",
+      "text": "Um we could maybe uh",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9631
+    },
+    {
+      "id": 224,
+      "start": 876.3,
+      "end": 880.2034,
+      "speaker": "Speaker 4",
+      "text": "develop a remote control, which moves around through.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.6405
+    },
+    {
+      "id": 225,
+      "start": 880.2034,
+      "end": 881.3818,
+      "speaker": "Speaker 2",
+      "text": "I don't know. Mm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 226,
+      "start": 881.3818,
+      "end": 887.7893,
+      "speaker": "Speaker 4",
+      "text": "That's that's maybe something for the future when you can talk to your television, but.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.7023
+    },
+    {
+      "id": 227,
+      "start": 887.7893,
+      "end": 894.565,
+      "speaker": "Speaker 1",
+      "text": "But is it in a sense it's r uh um mutually exclusive. You can't have both the the one device.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 228,
+      "start": 894.57,
+      "end": 896.415,
+      "speaker": "Speaker 1",
+      "text": "And then have few",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 229,
+      "start": 896.44,
+      "end": 897.735,
+      "speaker": "Speaker 1",
+      "text": "buttons on it.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 230,
+      "start": 897.8,
+      "end": 901.285,
+      "speaker": "Speaker 1",
+      "text": "to'cause you want you want simplicity as well, you want",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 231,
+      "start": 901.42,
+      "end": 903.345,
+      "speaker": "Speaker 1",
+      "text": "Any idiot to be able to use it.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 232,
+      "start": 903.48,
+      "end": 907.335,
+      "speaker": "Speaker 1",
+      "text": "Yeah. Whilst at the same time you want, as you rightly said,",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 233,
+      "start": 907.38,
+      "end": 909.055,
+      "speaker": "Speaker 1",
+      "text": "one remote for all.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9075
+    },
+    {
+      "id": 234,
+      "start": 909.37,
+      "end": 912.075,
+      "speaker": "Speaker 1",
+      "text": "Mm-hmm. And so these are",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 235,
+      "start": 912.13,
+      "end": 915.255,
+      "speaker": "Speaker 1",
+      "text": "probably mutually exclusive options.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 236,
+      "start": 915.51,
+      "end": 916.985,
+      "speaker": "Speaker 1",
+      "text": "That uh",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 237,
+      "start": 918.29,
+      "end": 921.415,
+      "speaker": "Speaker 1",
+      "text": "Mm. You could argue that experience",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 238,
+      "start": 921.48,
+      "end": 930.9706,
+      "speaker": "Speaker 1",
+      "text": "Of using devices and similar devices as people get more and more used to using remotes, therefore they're more okay with handling them, therefore you can make them more complicated as time goes on.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 239,
+      "start": 930.9706,
+      "end": 939.1605,
+      "speaker": "Speaker 3",
+      "text": "Maybe we could um have better instructions with the remote, or we just doing the design of the remote control itself, or sort of the instructions that would come with it.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9158
+    },
+    {
+      "id": 240,
+      "start": 939.1605,
+      "end": 939.305,
+      "speaker": "Speaker 2",
+      "text": "No.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.0
+    },
+    {
+      "id": 241,
+      "start": 939.64,
+      "end": 941.245,
+      "speaker": "Speaker 1",
+      "text": "Better instructions.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.972
+    },
+    {
+      "id": 242,
+      "start": 941.54,
+      "end": 942.875,
+      "speaker": "Speaker 4",
+      "text": "Yeah.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 243,
+      "start": 943.1,
+      "end": 945.685,
+      "speaker": "Speaker 4",
+      "text": "I mean we've",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8066
+    },
+    {
+      "id": 244,
+      "start": 945.77,
+      "end": 952.015,
+      "speaker": "Speaker 4",
+      "text": "I've done some research um about sort of you know what the cutting edge sort of hand-held devices are.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9656
+    },
+    {
+      "id": 245,
+      "start": 952.2,
+      "end": 960.195,
+      "speaker": "Speaker 4",
+      "text": "And a lot of them sort of use, you know, they're like they're like mini laptops. Mm-hmm. So it's possible that we could devise a system where",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 246,
+      "start": 960.5103,
+      "end": 964.565,
+      "speaker": "Speaker 4",
+      "text": "you're you're basically sort of holding a a miniature computer which is controlling all your",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9346
+    },
+    {
+      "id": 247,
+      "start": 964.77,
+      "end": 971.295,
+      "speaker": "Speaker 4",
+      "text": "your sort of your television, your stereo, and where you know if you buy a new thing then it's sort of",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 248,
+      "start": 971.52,
+      "end": 974.085,
+      "speaker": "Speaker 4",
+      "text": "You can link it to that as well, maybe.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 249,
+      "start": 974.3,
+      "end": 983.505,
+      "speaker": "Speaker 1",
+      "text": "Okay. Um well we've got five minutes before the end of the meeting. So uh we have to uh start winding up. Um",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9777
+    },
+    {
+      "id": 250,
+      "start": 983.97,
+      "end": 985.295,
+      "speaker": "Speaker 1",
+      "text": "Is there",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 251,
+      "start": 986.02,
+      "end": 988.145,
+      "speaker": "Speaker 1",
+      "text": "Next meeting in thirty minutes.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9788
+    },
+    {
+      "id": 252,
+      "start": 989.64,
+      "end": 992.755,
+      "speaker": "Speaker 1",
+      "text": "Okay. So um",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9823
+    },
+    {
+      "id": 253,
+      "start": 994.94,
+      "end": 998.9089,
+      "speaker": "Speaker 1",
+      "text": "Right, so we've got I D the command was mine.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 254,
+      "start": 998.9089,
+      "end": 1002.525,
+      "speaker": "Speaker 4",
+      "text": "You just click return, it should be okay.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.5531
+    },
+    {
+      "id": 255,
+      "start": 1003.02,
+      "end": 1004.475,
+      "speaker": "Speaker 4",
+      "text": "Get rid of the message.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 256,
+      "start": 1007.75,
+      "end": 1008.4432,
+      "speaker": "Speaker 3",
+      "text": "Or not.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 257,
+      "start": 1008.4432,
+      "end": 1014.385,
+      "speaker": "Speaker 4",
+      "text": "If you hit just hit return it should get rid of the message.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.4376
+    },
+    {
+      "id": 258,
+      "start": 1022.71,
+      "end": 1023.525,
+      "speaker": "Speaker 2",
+      "text": "Mm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 259,
+      "start": 1023.95,
+      "end": 1026.6787,
+      "speaker": "Speaker 2",
+      "text": "Oh, there we go. Yeah.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8979
+    },
+    {
+      "id": 260,
+      "start": 1026.6787,
+      "end": 1034.735,
+      "speaker": "Speaker 1",
+      "text": "That's what we're looking for. Right. So we've got functional uh",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.7846
+    },
+    {
+      "id": 261,
+      "start": 1035.37,
+      "end": 1036.8997,
+      "speaker": "Speaker 1",
+      "text": "Uh oh, what happened to the?",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 262,
+      "start": 1036.8997,
+      "end": 1039.085,
+      "speaker": "Speaker 3",
+      "text": "I think that might be back to the start.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.6864
+    },
+    {
+      "id": 263,
+      "start": 1039.46,
+      "end": 1044.455,
+      "speaker": "Speaker 3",
+      "text": "Um if you grab the kind of uh slide slide and pull it down.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 264,
+      "start": 1044.75,
+      "end": 1046.205,
+      "speaker": "Speaker 4",
+      "text": "Yeah.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 265,
+      "start": 1047.67,
+      "end": 1048.495,
+      "speaker": "Speaker 2",
+      "text": "Mm-hmm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 266,
+      "start": 1049.67,
+      "end": 1050.595,
+      "speaker": "Speaker 2",
+      "text": "Mm-hmm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 267,
+      "start": 1053.28,
+      "end": 1054.875,
+      "speaker": "Speaker 2",
+      "text": "Right.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.953
+    },
+    {
+      "id": 268,
+      "start": 1061.92,
+      "end": 1062.57,
+      "speaker": "Speaker 2",
+      "text": "Right.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 269,
+      "start": 1062.57,
+      "end": 1068.745,
+      "speaker": "Speaker 1",
+      "text": "Sorry about that. Okay, so we've got um the working design",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8259
+    },
+    {
+      "id": 270,
+      "start": 1069.11,
+      "end": 1073.265,
+      "speaker": "Speaker 1",
+      "text": "For I-D, the U-I-D, the technical functions design.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9844
+    },
+    {
+      "id": 271,
+      "start": 1073.72,
+      "end": 1077.175,
+      "speaker": "Speaker 1",
+      "text": "marketing, the user requirement specification,",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 272,
+      "start": 1077.2,
+      "end": 1083.345,
+      "speaker": "Speaker 1",
+      "text": "specific instructions sent to you about your person, by your personal coach.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 273,
+      "start": 1083.58,
+      "end": 1084.735,
+      "speaker": "Speaker 1",
+      "text": "So",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 274,
+      "start": 1084.87,
+      "end": 1094.315,
+      "speaker": "Speaker 1",
+      "text": "We'll clear what objectives we're looking to meet in the next thirty minutes. And I guess I'll try and write up some minutes of uh this meeting.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 275,
+      "start": 1094.56,
+      "end": 1097.565,
+      "speaker": "Speaker 1",
+      "text": "to uh to give it to you for",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 276,
+      "start": 1098.14,
+      "end": 1099.395,
+      "speaker": "Speaker 1",
+      "text": "The next meeting.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 277,
+      "start": 1099.5,
+      "end": 1108.315,
+      "speaker": "Speaker 3",
+      "text": "Mm-hmm.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.9643
+    },
+    {
+      "id": 278,
+      "start": 1108.86,
+      "end": 1113.5627,
+      "speaker": "Speaker 3",
+      "text": "I think you just said at the start it was a television remote control. Television remote control.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 279,
+      "start": 1113.5627,
+      "end": 1123.115,
+      "speaker": "Speaker 1",
+      "text": "So they may just stick to that unless we get told otherwise. Uh that's true'cause it during during the course of our day we might make decisions based on information or meetings that would change.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8375
+    },
+    {
+      "id": 280,
+      "start": 1123.82,
+      "end": 1128.235,
+      "speaker": "Speaker 1",
+      "text": "Okay. Where we're going, but at this point in time I think you're right that uh",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 281,
+      "start": 1128.75,
+      "end": 1130.485,
+      "speaker": "Speaker 1",
+      "text": "So it would make it just a T.V.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8934
+    },
+    {
+      "id": 282,
+      "start": 1131.18,
+      "end": 1132.9758,
+      "speaker": "Speaker 2",
+      "text": "Okay? Okay.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8464
+    },
+    {
+      "id": 283,
+      "start": 1132.9758,
+      "end": 1133.335,
+      "speaker": "Speaker 1",
+      "text": "So",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 284,
+      "start": 1133.34,
+      "end": 1139.055,
+      "speaker": "Speaker 1",
+      "text": "we'll depart. We'll stay here and uh and break off.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 285,
+      "start": 1139.25,
+      "end": 1143.6,
+      "speaker": "Speaker 1",
+      "text": "And I'll do minutes and and we'll see you in half an hour.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 0.8161
+    },
+    {
+      "id": 286,
+      "start": 1143.6,
+      "end": 1145.775,
+      "speaker": "Speaker 2",
+      "text": "Okay, that's great. Okay. Okay.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 287,
+      "start": 1146.25,
+      "end": 1147.625,
+      "speaker": "Speaker 1",
+      "text": "Right.",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    },
+    {
+      "id": 288,
+      "start": 1147.73,
+      "end": 1149.0134,
+      "speaker": "Speaker 2",
+      "text": "S",
+      "language": "en",
+      "language_name": "English",
+      "language_confidence": null,
+      "overlap_ratio": 1.0
+    }
+  ],
+  "warnings": [
+    "Simultaneous speech separation is not performed; overlapping speech is assigned to the dominant overlapping speaker."
+  ]
+}

@@ -1,0 +1,275 @@
+[00:00 - 00:05] Speaker 1: kick off the meeting? No.
+[00:07 - 00:15] Speaker 2: I'm just going to sit around the back of your head.
+[00:15 - 00:21] Speaker 2: Here.
+[00:21 - 00:24] Speaker 2: you
+[00:24 - 00:29] Speaker 2: Forward.
+[00:29 - 00:30] Speaker 2: Thank you.
+[00:30 - 00:32] Speaker 2: you
+[00:34 - 00:37] Speaker 2: No.
+[00:37 - 00:40] Speaker 2: You okay?
+[00:40 - 00:43] Speaker 2: All right.
+[00:45 - 00:47] Speaker 1: Okay.
+[00:48 - 00:51] Speaker 1: is that okay?
+[00:51 - 00:53] Speaker 2: Hmm
+[00:54 - 00:57] Speaker 2: Come on.
+[00:57 - 00:58] Speaker 2: you
+[01:00 - 01:02] Speaker 2: you
+[01:02 - 01:03] Speaker 2: Okay.
+[01:04 - 01:07] Speaker 2: All right.
+[01:07 - 01:09] Speaker 2: Okay.
+[01:10 - 01:12] Speaker 2: Right,
+[01:12 - 01:13] Speaker 1: so...
+[01:14 - 01:17] Speaker 1: start of the first meeting.
+[01:17 - 01:18] Speaker 2: Hey.
+[01:21 - 01:24] Speaker 1: Right, so agenda of the first meeting.
+[01:25 - 01:28] Speaker 1: Where we
+[01:30 - 01:34] Speaker 1: We have 25 minutes for this meeting.
+[01:36 - 01:39] Speaker 1: or to get acquainted
+[01:39 - 01:44] Speaker 1: So does everyone want to say who they are? That's sensible.
+[01:45 - 01:48] Speaker 4: I'm Robin, I'm the marketing manager.
+[01:48 - 01:52] Speaker 3: I'm Louisa, I'm the user interface designer.
+[01:52 - 02:03] Speaker 1: I'm Nick, I'm the industrial designer. And I'm Anastar, I'm the project leader. Alright, okay, so two training.
+[02:05 - 02:07] Speaker 1: project plan
+[02:07 - 02:11] Speaker 1: So does anyone have any thoughts?
+[02:12 - 02:15] Speaker 1: As to the tool
+[02:15 - 02:20] Speaker 3: training that is required.
+[02:20 - 02:23] Speaker 1: Never am I from being...
+[02:23 - 02:24] Speaker 2: Bye.
+[02:26 - 02:28] Speaker 1: Oh, I see. So we shouldn't really be...
+[02:37 - 02:38] Speaker 1: All right, okay.
+[02:39 - 02:41] Speaker 1: So we have the project team which is to...
+[02:41 - 02:45] Speaker 1: basically to come up with a new remote control device.
+[02:45 - 02:47] Speaker 1: Uh...
+[02:48 - 02:51] Speaker 1: We have a starting base, which was the original.
+[02:52 - 02:56] Speaker 1: Which has been in existence now for a period of time.
+[02:57 - 02:58] Speaker 1: and uh...
+[02:59 - 03:01] Speaker 1: Our idea is to
+[03:01 - 03:06] Speaker 1: to make the new remote control device more user friendly than the previous one.
+[03:06 - 03:07] Speaker 1: and to...
+[03:09 - 03:13] Speaker 1: to be trendy or to be with it and therefore to...
+[03:13 - 03:17] Speaker 1: to get a bigger market share and bigger audience.
+[03:17 - 03:19] Speaker 1: So
+[03:20 - 03:26] Speaker 1: The method of doing this is split up, as you can see into
+[03:27 - 03:32] Speaker 1: the functional design, the conceptual design and the detailed design.
+[03:33 - 03:34] Speaker 1: So
+[03:37 - 03:40] Speaker 1: and each of these phases will
+[03:41 - 03:46] Speaker 1: basically be handing over to yourselves, the designers of this
+[03:46 - 03:47] Speaker 2: you
+[03:48 - 03:48] Speaker 1: This device.
+[03:48 - 03:52] Speaker 1: and having meetings.
+[03:52 - 03:57] Speaker 1: so that we can, during the course of today, come up with
+[03:59 - 04:07] Speaker 1: better implement than we had before and therefore have a successful conclusion to the D.
+[04:08 - 04:09] Speaker 1: Um...
+[04:10 - 04:11] Speaker 1: and
+[04:11 - 04:14] Speaker 1: you'll be doing various designs.
+[04:14 - 04:16] Speaker 1: Throat the D
+[04:16 - 04:19] Speaker 1: to meet this end. So we've got tool train.
+[04:19 - 04:22] Speaker 1: Try out Twitboard
+[04:22 - 04:27] Speaker 2: So, we will...
+[04:28 - 04:36] Speaker 1: Right, so basically everyone's to supposedly draw their favourite animal. Over on the whiteboard over there, I guess this is...
+[04:36 - 04:37] Speaker 1: Make sure the whiteboard works.
+[04:38 - 04:45] Speaker 1: So, I don't know who wishes to go first. Who wish to go first? I haven't first bash yet, whatever.
+[04:46 - 04:47] Speaker 3: Um...
+[04:48 - 04:53] Speaker 2: I would
+[04:53 - 04:58] Speaker 1: I would
+[04:58 - 05:04] Speaker 3: guess so
+[05:05 - 05:08] Speaker 1: Technical problems, I mean,
+[05:08 - 05:14] Speaker 2: you designers are meant to come up with things.
+[05:14 - 05:18] Speaker 2: Thank you.
+[05:18 - 05:22] Speaker 2: you
+[05:22 - 05:24] Speaker 3: Okay.
+[05:24 - 05:28] Speaker 3: I think that I would have to see that my favorite animal
+[05:28 - 05:28] Speaker 3: is
+[05:28 - 05:30] Speaker 3: The cat.
+[05:31 - 05:34] Speaker 2: Oh.
+[05:35 - 05:37] Speaker 3: Little smiley cat there.
+[05:38 - 05:39] Speaker 2: you
+[05:39 - 05:42] Speaker 3: And this would be...
+[05:42 - 05:58] Speaker 3: because they're very independent, they're very intelligent compared to dogs maybe. And they can be very, very affectionate. Some people don't think so, but I know very affectionate cats.
+[05:59 - 06:02] Speaker 3: And they can look after themselves.
+[06:03 - 06:04] Speaker 2: Thank you. Next.
+[06:04 - 06:08] Speaker 3: Shall I rub that out actually?
+[06:08 - 06:13] Speaker 1: I don't see there's any need to, there's plenty of space. I mean, whatever.
+[06:13 - 06:16] Speaker 4: Have a home in that journey. Exactly.
+[06:16 - 06:20] Speaker 3: Shall I see if I can get the cost right? Just tangling everything.
+[06:20 - 06:22] Speaker 2: Bye.
+[06:23 - 06:29] Speaker 1: We've had more time to prevail over this side so we've all stuck
+[06:29 - 06:32] Speaker 3: our bits and pieces in our pockets.
+[06:32 - 06:34] Speaker 3: Okay, um...
+[06:34 - 06:39] Speaker 3: The three pens are underneath.
+[06:40 - 06:42] Speaker 3: Okay, um...
+[06:42 - 06:47] Speaker 3: I'm gonna go for...
+[06:47 - 06:52] Speaker 3: The bear, I wish I may be able to draw very well. I'll have a bath with it.
+[06:53 - 06:55] Speaker 1: You get marks
+[06:55 - 06:58] Speaker 2: for artistic impression.
+[07:03 - 07:05] Speaker 3: Ooh, ooh, can I last it there?
+[07:05 - 07:08] Speaker 3: So you're
+[07:08 - 07:12] Speaker 1: just doing
+[07:12 - 07:16] Speaker 3: the face.
+[07:16 - 07:19] Speaker 2: Hahaha
+[07:19 - 07:20] Speaker 2: Thank you.
+[07:22 - 07:23] Speaker 3: Um...
+[07:24 - 07:29] Speaker 3: I like my animal that looks nothing like a bear because...
+[07:30 - 07:35] Speaker 3: As no, maybe because there's so many cartoon characters made up out of the bear,
+[07:35 - 07:39] Speaker 2: like the jungle blue characters and stuff like that.
+[07:40 - 07:42] Speaker 4: Right.
+[07:43 - 07:45] Speaker 2: Bye.
+[07:45 - 07:47] Speaker 2: you
+[07:49 - 07:50] Speaker 2: Thank you.
+[07:51 - 07:57] Speaker 4: Hello, I'm going to go for the dog. I'm going to draw one badly as well.
+[08:00 - 08:00] Speaker 2: you
+[08:02 - 08:04] Speaker 2: you
+[08:05 - 08:09] Speaker 4: It looks like it's going to be a tax or something.
+[08:09 - 08:10] Speaker 2: Thank you.
+[08:10 - 08:11] Speaker 2: you
+[08:13 - 08:14] Speaker 2: you
+[08:16 - 08:19] Speaker 2: That's quite good.
+[08:20 - 08:22] Speaker 2: you
+[08:23 - 08:28] Speaker 4: Right, there's my dog. I like dogs because they're very loyal.
+[08:28 - 08:32] Speaker 4: and they're always happy, so whenever you're feeling a bit...
+[08:32 - 08:37] Speaker 4: down or tired. They're always coming up and they're always quite excited.
+[08:37 - 08:40] Speaker 4: So you can always have a lot of fun with the dog.
+[08:40 - 08:45] Speaker 4: And they're also good for exercise as well, you can sort of get out and they sort of never get tired.
+[08:45 - 08:51] Speaker 4: And when they're tired, they're quite cute as well. OK, that's why I like books.
+[08:51 - 08:52] Speaker 2: Thanks.
+[08:52 - 08:55] Speaker 2: Mmm, mmm, mmm, mmm, mmm.
+[08:56 - 08:58] Speaker 1: Right
+[08:59 - 08:59] Speaker 2: Well,
+[08:59 - 09:04] Speaker 1: I've not actually had too many pets over my time, because
+[09:05 - 09:07] Speaker 1: to be honest with you, uh...
+[09:09 - 09:23] Speaker 1: Well, right, I'm not too keen on them anyway, not to worry, so what my daughters have got at the moment is they've got a few fish, and so hopefully won't prove too difficult to draw.
+[09:24 - 09:31] Speaker 2: Thank you.
+[09:34 - 09:36] Speaker 2: you
+[09:36 - 09:41] Speaker 1: As you can see that my artistic work is useless as well.
+[09:41 - 09:42] Speaker 1: Anyway,
+[09:42 - 09:44] Speaker 2: um, and,
+[09:44 - 09:45] Speaker 1: uh...
+[09:45 - 09:49] Speaker 1: One of the best things about fish is that they don't really take care of
+[09:49 - 09:50] Speaker 1: Too much.
+[09:51 - 09:52] Speaker 1: looking after.
+[09:52 - 09:56] Speaker 1: because with most of the animals if you're going to win holiday or whatever
+[09:56 - 09:57] Speaker 1: You've got to
+[09:58 - 10:09] Speaker 1: Spend money or get friend or whatever to look after them for you whereas if you got fish you just gotta put the food in a dripper feed which feeds them over the couple of weeks at your way and
+[10:11 - 10:13] Speaker 1: change the water every couple of months and
+[10:14 - 10:28] Speaker 1: buying a few plants so other than the fact they keep dying, fish are not reasonable pets in that they are low maintenance.
+[10:28 - 10:30] Speaker 2: Right.
+[10:31 - 10:31] Speaker 2: you
+[10:32 - 10:33] Speaker 2: Okay.
+[10:34 - 10:40] Speaker 1: we're still on with us. Right, okay, so.
+[10:41 - 10:44] Speaker 1: Work has been done on
+[10:45 - 10:47] Speaker 1: this project whereby
+[10:48 - 10:49] Speaker 2: Thank you.
+[10:50 - 10:54] Speaker 1: 25 euros as the expected
+[10:54 - 10:56] Speaker 1: sound place
+[10:56 - 10:58] Speaker 1: information has come from
+[10:58 - 11:01] Speaker 2: our marketing manager here
+[11:03 - 11:06] Speaker 1: So we're looking to sell internationally not just in Europe
+[11:06 - 11:09] Speaker 1: We're looking at
+[11:09 - 11:15] Speaker 1: having your production costs limited to 12.5 udal per unit.
+[11:17 - 11:20] Speaker 1: and therefore making a profit margin.
+[11:20 - 11:24] Speaker 1: of, well, not actually a profit margin, it's...
+[11:25 - 11:31] Speaker 1: because obviously you're going to have overheads and various other costs to take from
+[11:32 - 11:34] Speaker 1: from that to give you your profit margin per unit.
+[11:37 - 11:41] Speaker 1: And so depending what the overhead costs are.
+[11:41 - 11:43] Speaker 1: will determine
+[11:44 - 11:49] Speaker 1: how many units were looking to sell or projecting to sell at this point in time.
+[11:50 - 11:52] Speaker 1: So
+[11:56 - 11:59] Speaker 1: Experience with remote control for studies.
+[12:00 - 12:01] Speaker 1: You're remote.
+[12:02 - 12:03] Speaker 1: I guess we're...
+[12:04 - 12:06] Speaker 1: looking at
+[12:06 - 12:11] Speaker 1: Have any discussion at this point in time to help you
+[12:11 - 12:20] Speaker 1: folks design our new model as it were so any any thoughts
+[12:21 - 12:25] Speaker 3: Maybe if I'm with some remote controls, the buttons are a little small, they're quite hard to press.
+[12:25 - 12:27] Speaker 3: So maybe we can look something over there.
+[12:28 - 12:31] Speaker 3: Easy to press, but as I as the main function.
+[12:31 - 12:33] Speaker 1: Okay, so...
+[12:33 - 12:38] Speaker 1: So basically we're looking for some, we're looking for a device.
+[12:39 - 12:45] Speaker 1: That is robust.
+[12:46 - 12:47] Speaker 1: and therefore
+[12:48 - 12:52] Speaker 1: won't get damaged too easily. We're looking for
+[12:52 - 12:53] Speaker 1: device.
+[12:56 - 13:05] Speaker 3: That is what was the other thing you said there? Easy to use.
+[13:06 - 13:08] Speaker 3: Let's use Unsee.
+[13:08 - 13:10] Speaker 1: and C. Okay.
+[13:11 - 13:12] Speaker 2: Just check.
+[13:12 - 13:15] Speaker 3: Is this just a television room?
+[13:16 - 13:18] Speaker 3: Because a lot of them...
+[13:19 - 13:26] Speaker 3: Systems are kind of TV video combined now TV DVD combined the most annoying things is having like five remotes in the house
+[13:26 - 13:28] Speaker 3: So if you've got a combined system.
+[13:28 - 13:30] Speaker 3: It could be a combined reward.
+[13:30 - 13:33] Speaker 3: Or is it just the television that was supposed to be doing?
+[13:34 - 13:40] Speaker 1: Well, I'm least I'll get back to you on that, but it seems to me sensible because as you rightly said
+[13:40 - 13:47] Speaker 1: There's nothing more annoying than having three or four devices lifted about the room.
+[13:47 - 13:48] Speaker 2: you
+[13:50 - 13:53] Speaker 1: So advice for
+[13:54 - 13:57] Speaker 1: for all remotes.
+[13:58 - 13:59] Speaker 2: Thank you.
+[13:59 - 14:11] Speaker 4: One of the things we found from the market research is that people have to get confused by the number of buttons on them as well because there's quite often lots and lots.
+[14:11 - 14:13] Speaker 4: And
+[14:14 - 14:15] Speaker 4: sometimes
+[14:15 - 14:19] Speaker 4: remote controls defeat their own purpose because
+[14:19 - 14:29] Speaker 4: You're sat in the chair and the remote is somewhere else in the room. So, whereas in the past you'd have to get up to change the channel, now you have to get up to pick up the remote.
+[14:30 - 14:33] Speaker 4: So we need to maybe think about how...
+[14:33 - 14:36] Speaker 4: We could maybe...
+[14:36 - 14:47] Speaker 4: Developer remote control which moves around. That's maybe something for the future when you talk to your television.
+[14:47 - 14:55] Speaker 1: But in a sense it's mutually exclusive. You can't have both, the one device.
+[14:55 - 14:56] Speaker 1: and then have a few
+[14:56 - 14:58] Speaker 1: buttons on it
+[14:58 - 15:01] Speaker 1: to because you want you want simplicity as well you want
+[15:01 - 15:03] Speaker 1: any idiot to be able to use it.
+[15:03 - 15:07] Speaker 1: Whilst at the same time you want, as you rightly said.
+[15:07 - 15:09] Speaker 1: one remote for all.
+[15:09 - 15:12] Speaker 1: And so these are
+[15:12 - 15:15] Speaker 1: probably mutually exclusive options.
+[15:16 - 15:17] Speaker 1: that
+[15:18 - 15:21] Speaker 1: Hmm, you could argue that experience.
+[15:21 - 15:31] Speaker 1: of using devices and similar devices as people get more and more used to using remotes therefore they're more okay with handling them therefore you can make them more complicated as time goes on.
+[15:31 - 15:39] Speaker 3: Maybe we can have better instructions with the remote or are we just doing the design of the remote controller itself or the instructions that would come with it?
+[15:40 - 15:41] Speaker 1: Better instructions.
+[15:42 - 15:43] Speaker 4: Yeah.
+[15:43 - 15:46] Speaker 4: I mean, we've...
+[15:46 - 15:52] Speaker 4: done some research about what the cutting edge handheld devices are.
+[15:52 - 16:00] Speaker 4: and a lot of them sort of use, you know, they're like mini laptops. So it's possible that we could devise a system where
+[16:01 - 16:05] Speaker 4: you're basically holding a miniature computer which is controlling all your
+[16:05 - 16:11] Speaker 4: your television, your stereo, and if you buy a new thing then it's sort of...
+[16:12 - 16:14] Speaker 4: You can link it to that as well, maybe.
+[16:14 - 16:24] Speaker 1: Okay, well we've got five minutes before the end of the meeting so we have to start winding up.
+[16:24 - 16:25] Speaker 1: Is there
+[16:26 - 16:28] Speaker 1: next meeting in 30 minutes.
+[16:30 - 16:33] Speaker 1: Okay, so
+[16:35 - 16:39] Speaker 1: Right, so we've got ID, the, come on, where's mine?
+[16:39 - 16:43] Speaker 4: You just click return, it should be okay.
+[16:43 - 16:44] Speaker 4: and get rid of the message.
+[16:48 - 16:50] Speaker 3: Or not. If you hit,
+[16:50 - 16:54] Speaker 4: just hit return it should get rid of the message.
+[17:03 - 17:04] Speaker 2: Thank you.
+[17:04 - 17:06] Speaker 2: Oh, that way, cool.
+[17:06 - 17:15] Speaker 1: Yeah, that's what we're looking for. Right, so we've got functional.
+[17:15 - 17:19] Speaker 1: Oh, what happened to the...
+[17:19 - 17:24] Speaker 3: And if you grab the kind of slide, left and pull it down.
+[17:25 - 17:26] Speaker 4: Yeah.
+[17:28 - 17:28] Speaker 2: you
+[17:30 - 17:31] Speaker 2: you
+[17:33 - 17:35] Speaker 2: Right.
+[17:42 - 17:45] Speaker 2: Right, sorry about that.
+[17:45 - 17:49] Speaker 1: Okay, so we've got the working design.
+[17:49 - 17:53] Speaker 1: for ID, the UID, the technical functions design.
+[17:54 - 17:57] Speaker 1: marketing the user requirement specification.
+[17:57 - 18:03] Speaker 1: specific instructions sent to you about your personal coach.
+[18:04 - 18:05] Speaker 1: So...
+[18:05 - 18:14] Speaker 1: We'll clear what objectives we're looking to meet in the next 30 minutes and I guess I'll try and write up some minutes of this meeting.
+[18:15 - 18:18] Speaker 1: to give it to you for...
+[18:18 - 18:19] Speaker 1: The next meeting.
+[18:20 - 18:28] Speaker 3: I'm not exactly clear on what we're designing the remote for. Is this a multifunctional one, or do we decide that ourselves as we go away and work on it?
+[18:29 - 18:34] Speaker 3: I think you just said at the start it was a television remote control.
+[18:34 - 18:43] Speaker 1: That's true because during the course of our day we might make decisions based on information or meetings that would change.
+[18:44 - 18:48] Speaker 1: Okay, where we're going but at this point in time. I think you're right that
+[18:49 - 18:50] Speaker 1: So I would make it just a TV.
+[18:51 - 18:53] Speaker 2: Okay.
+[18:53 - 18:53] Speaker 1: So.
+[18:53 - 18:59] Speaker 1: We will stay here and break off.
+[18:59 - 19:05] Speaker 1: And I'll do minutes and we'll see you in half an hour.
+[19:05 - 19:06] Speaker 2: Okay.
+[19:06 - 19:08] Speaker 1: Right.
+[19:08 - 19:09] Speaker 2: you
