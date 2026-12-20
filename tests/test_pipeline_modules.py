@@ -1,4 +1,4 @@
-"""Phase 2 offline unit tests: audio, VAD, ASR dedup/lang, diarization, alignment, viz, pipeline."""
+"""Offline unit tests for audio, VAD, ASR dedup/lang, diarization, alignment, viz, and pipeline."""
 
 from __future__ import annotations
 

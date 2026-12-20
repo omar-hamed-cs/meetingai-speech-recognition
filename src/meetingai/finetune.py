@@ -42,7 +42,7 @@ _CKPT_DIR_RE = re.compile(r"^checkpoint-(\d+)$")
 
 
 def load_manifest_clips(manifest_path: str | Path) -> list[dict[str, Any]]:
-    """Load clip records from a Phase 1 `train.json` or `val.json` manifest."""
+    """Load clip records from an AMI `train.json` or `val.json` manifest."""
     path = Path(manifest_path)
     if not path.is_file():
         raise FileNotFoundError(f"Manifest file not found: {path}")

@@ -70,12 +70,21 @@ meetingai-speech-recognition/
 │   ├── tune_vad.py                  # Validation-only energy VAD sensitivity tuning CLI
 │   ├── evaluate_test.py             # Held-out 8-meeting ASR & diarization evaluation CLI
 │   └── run_inference.py             # Single-file meeting transcription & diarization CLI
+├── MeetingAI_Final_Report.pdf       # Full technical report with metrics, plots & system design
 ├── notebooks/
 │   └── meetingai_pipeline.ipynb     # End-to-end MeetingAI training, evaluation & demo notebook
+├── results/
+│   ├── split_ids.json               # Fixed 44/8/8 AMI Edinburgh scenario splits
+│   ├── training_config.json         # Full fine-tuning hyperparameters & training summary
+│   ├── validation_wer_history.json  # Validation WER & loss trajectory across eval steps
+│   ├── best_vad_config.json         # Validation-tuned energy VAD parameters & sweep table
+│   ├── evaluation_summary.json      # Per-meeting & corpus-level Test ASR + diarization metrics
+│   ├── evaluation_report.md         # Markdown summary of held-out test evaluation
+│   └── example_transcripts/         # Sample baseline & fine-tuned transcripts (TXT & JSON)
 ├── tests/
-│   ├── test_phase1.py               # Split integrity, AMI XML parsing, overlap filter, downloader & schemas
-│   ├── test_phase2.py               # Audio, VAD, ASR helpers, diarization, alignment & pipeline
-│   ├── test_phase3.py               # Whisper collator, leakage guard, VAD tuning, WER, Hungarian eval & notebook
+│   ├── test_dataset_and_config.py   # Split integrity, AMI XML parsing, overlap filter, downloader & schemas
+│   ├── test_pipeline_modules.py     # Audio, VAD, ASR helpers, diarization, alignment & pipeline
+│   ├── test_finetune_and_evaluation.py  # Whisper collator, leakage guard, VAD tuning, WER, Hungarian eval & notebook
 │   └── test_gui.py                  # Offline GUI tests (helpers, validation, mocked ok/no_speech/error states)
 ├── pyproject.toml
 └── requirements.txt

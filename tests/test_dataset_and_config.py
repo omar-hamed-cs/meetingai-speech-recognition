@@ -1,4 +1,4 @@
-"""Phase 1 unit tests: config splits, AMI XML parsing, overlap filtering, and schemas."""
+"""Offline unit tests for AMI dataset prep, config splits, XML parsing, and schemas."""
 
 from __future__ import annotations
 

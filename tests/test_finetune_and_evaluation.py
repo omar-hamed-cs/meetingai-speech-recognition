@@ -1,4 +1,4 @@
-"""Phase 3 offline unit tests: Whisper collator, leakage guard, WER, Hungarian eval, notebook."""
+"""Offline unit tests for Whisper fine-tuning, leakage guards, WER, Hungarian eval, and notebook."""
 
 from __future__ import annotations
 

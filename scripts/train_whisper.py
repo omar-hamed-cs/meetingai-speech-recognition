@@ -34,13 +34,13 @@ def build_parser() -> argparse.ArgumentParser:
         "--train-manifest",
         type=Path,
         required=True,
-        help="Path to Phase 1 train.json manifest.",
+        help="Path to AMI train.json manifest.",
     )
     parser.add_argument(
         "--val-manifest",
         type=Path,
         required=True,
-        help="Path to Phase 1 val.json manifest.",
+        help="Path to AMI val.json manifest.",
     )
     parser.add_argument(
         "--audio-dir",
