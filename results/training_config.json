@@ -1,0 +1,173 @@
+{
+  "base_model_id": "openai/whisper-small.en",
+  "best_model_dir": "/content/drive/MyDrive/MeetingAI_Workspace/checkpoints/whisper_small_en_ami/best_model",
+  "fine_tuning_mode": "full",
+  "train_manifest": "/content/drive/MyDrive/MeetingAI_Workspace/manifests/train.json",
+  "val_manifest": "/content/drive/MyDrive/MeetingAI_Workspace/manifests/val.json",
+  "train_clips": 3357,
+  "val_clips": 621,
+  "splits": {
+    "train_sessions": [
+      "ES2002",
+      "ES2005",
+      "ES2006",
+      "ES2007",
+      "ES2008",
+      "ES2009",
+      "ES2010",
+      "ES2012",
+      "ES2013",
+      "ES2015",
+      "ES2016"
+    ],
+    "val_sessions": [
+      "ES2003",
+      "ES2011"
+    ],
+    "test_sessions": [
+      "ES2004",
+      "ES2014"
+    ],
+    "train_meetings": [
+      "ES2002a",
+      "ES2002b",
+      "ES2002c",
+      "ES2002d",
+      "ES2005a",
+      "ES2005b",
+      "ES2005c",
+      "ES2005d",
+      "ES2006a",
+      "ES2006b",
+      "ES2006c",
+      "ES2006d",
+      "ES2007a",
+      "ES2007b",
+      "ES2007c",
+      "ES2007d",
+      "ES2008a",
+      "ES2008b",
+      "ES2008c",
+      "ES2008d",
+      "ES2009a",
+      "ES2009b",
+      "ES2009c",
+      "ES2009d",
+      "ES2010a",
+      "ES2010b",
+      "ES2010c",
+      "ES2010d",
+      "ES2012a",
+      "ES2012b",
+      "ES2012c",
+      "ES2012d",
+      "ES2013a",
+      "ES2013b",
+      "ES2013c",
+      "ES2013d",
+      "ES2015a",
+      "ES2015b",
+      "ES2015c",
+      "ES2015d",
+      "ES2016a",
+      "ES2016b",
+      "ES2016c",
+      "ES2016d"
+    ],
+    "val_meetings": [
+      "ES2003a",
+      "ES2003b",
+      "ES2003c",
+      "ES2003d",
+      "ES2011a",
+      "ES2011b",
+      "ES2011c",
+      "ES2011d"
+    ],
+    "test_meetings": [
+      "ES2004a",
+      "ES2004b",
+      "ES2004c",
+      "ES2004d",
+      "ES2014a",
+      "ES2014b",
+      "ES2014c",
+      "ES2014d"
+    ],
+    "counts": {
+      "train": 44,
+      "val": 8,
+      "test": 8,
+      "total": 60
+    }
+  },
+  "hyperparameters": {
+    "bf16": true,
+    "save_dtype": "bf16",
+    "use_lora": false,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "learning_rate": 1e-05,
+    "num_train_epochs": 3.0,
+    "per_device_train_batch_size": 16,
+    "per_device_eval_batch_size": 16,
+    "gradient_accumulation_steps": 2,
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "eval_steps": 52,
+    "save_steps": 200,
+    "save_total_limit": 2,
+    "apply_spec_augment": true,
+    "seed": 42,
+    "effective_batch_size": 32,
+    "bf16_active": true,
+    "fp16_active": false
+  },
+  "training_metrics": {
+    "train_runtime_sec": 88.37,
+    "global_step": 315,
+    "train_loss": 0.0,
+    "best_val_wer_pct": 9.2258,
+    "best_model_checkpoint": "/content/drive/MyDrive/MeetingAI_Workspace/checkpoints/whisper_small_en_ami/checkpoint-312"
+  },
+  "validation_wer_history": [
+    {
+      "step": 52,
+      "epoch": 0.4952,
+      "eval_wer_pct": 10.1876,
+      "eval_loss": 0.397292
+    },
+    {
+      "step": 104,
+      "epoch": 0.9905,
+      "eval_wer_pct": 9.3921,
+      "eval_loss": 0.36576
+    },
+    {
+      "step": 156,
+      "epoch": 1.4857,
+      "eval_wer_pct": 9.5464,
+      "eval_loss": 0.35937
+    },
+    {
+      "step": 208,
+      "epoch": 1.981,
+      "eval_wer_pct": 9.2733,
+      "eval_loss": 0.352542
+    },
+    {
+      "step": 260,
+      "epoch": 2.4762,
+      "eval_wer_pct": 9.4158,
+      "eval_loss": 0.354179
+    },
+    {
+      "step": 312,
+      "epoch": 2.9714,
+      "eval_wer_pct": 9.2258,
+      "eval_loss": 0.353845
+    }
+  ]
+}
