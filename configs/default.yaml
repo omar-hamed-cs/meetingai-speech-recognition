@@ -55,15 +55,16 @@ audio:
   waveform_preview_points: 4000
 
 vad:
+  # Validation-tuned on AMI ES2003a-d & ES2011a-d (Missed 16.08%->4.85%, F1 89.22%->92.69%)
   frame_length_ms: 25.0
   hop_length_ms: 10.0
   threshold_mode: "adaptive"   # "adaptive" or "fixed"
   energy_threshold: 0.015      # used when threshold_mode == "fixed"
-  adaptive_percentile: 15.0
-  adaptive_multiplier: 2.5
-  adaptive_min_floor: 0.005
-  hangover_sec: 0.15
-  min_speech_sec: 0.25
+  adaptive_percentile: 5.0
+  adaptive_multiplier: 1.4
+  adaptive_min_floor: 0.002
+  hangover_sec: 0.25
+  min_speech_sec: 0.20
   merge_gap_sec: 0.5
   max_chunk_sec: 30.0
   split_search_start_sec: 22.0

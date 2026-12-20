@@ -239,6 +239,7 @@ checkpoints/
 pretrained_models/
 local_data/
 tmp_checkpoints/
+eval_cache/
 wandb/
 
 # Media, weights, archives, and binary data formats

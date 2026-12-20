@@ -73,11 +73,11 @@ class VADConfig:
     hop_length_ms: float = 10.0
     threshold_mode: ThresholdMode = "adaptive"
     energy_threshold: float = 0.015
-    adaptive_percentile: float = 15.0
-    adaptive_multiplier: float = 2.5
-    adaptive_min_floor: float = 0.005
-    hangover_sec: float = 0.15
-    min_speech_sec: float = 0.25
+    adaptive_percentile: float = 5.0
+    adaptive_multiplier: float = 1.4
+    adaptive_min_floor: float = 0.002
+    hangover_sec: float = 0.25
+    min_speech_sec: float = 0.20
     merge_gap_sec: float = 0.5
     max_chunk_sec: float = 30.0
     split_search_start_sec: float = 22.0

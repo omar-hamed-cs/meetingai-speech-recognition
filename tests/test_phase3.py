@@ -32,7 +32,7 @@ from meetingai.finetune import (
     load_manifest_clips,
     read_audio_slice_16k,
 )
-from meetingai.schemas import ModelMode, SpeakerTurn, TimeSegment
+from meetingai.schemas import ModelMode, SpeakerTurn, TimeSegment, VADConfig
 
 
 # ---------------------------------------------------------------------------
@@ -441,6 +441,14 @@ def test_validation_vad_tuning_and_config_loading(tmp_path: Path) -> None:
     (ann_dir / "segments" / "ES2003a.A.segments.xml").write_text(segs_xml, encoding="utf-8")
 
     cfg = load_config()
+    # Start from the conservative pre-tuning defaults so the sweep demonstrates recovery
+    cfg.vad = VADConfig(
+        adaptive_percentile=15.0,
+        adaptive_multiplier=2.5,
+        adaptive_min_floor=0.005,
+        hangover_sec=0.15,
+        min_speech_sec=0.25,
+    )
 
     # Must strictly refuse held-out test meetings
     with pytest.raises(ValueError, match="Refusing to tune VAD on held-out test"):
